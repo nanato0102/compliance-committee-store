@@ -154,7 +154,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setIsCartOpen(false);
   }, [items, totalItems, totalPrice]);
 
-  const openCart = useCallback(() => setIsCartOpen(true), []);
+  const openCart = useCallback(() => {
+    setToastMessage(null);
+    setIsCartOpen(true);
+  }, []);
   const closeCart = useCallback(() => setIsCartOpen(false), []);
   const closeReceipt = useCallback(() => setLastReceipt(null), []);
 

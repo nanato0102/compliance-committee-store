@@ -48,22 +48,22 @@ export function ProductCard({
           alt={product.name}
           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
         />
-
-        {/* Category pill */}
-        <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-[#0F172A]/90 text-white text-[11px] font-bold tracking-wide shadow">
-          {product.category}
-        </span>
-
-        {/* Special badge if present */}
-        {product.badge && (
-          <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-[#D97706] text-[#0F172A] text-[10px] font-black tracking-wide shadow">
-            {product.badge}
-          </span>
-        )}
       </div>
 
       {/* Card Body */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col">
+        {/* Category & Special Designation Tags */}
+        <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+          <span className="px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold tracking-wide">
+            {product.category}
+          </span>
+          {product.badge && (
+            <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black tracking-wide">
+              {product.badge}
+            </span>
+          )}
+        </div>
+
         {/* Management Code & Stock Status */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <span className="font-mono text-[11px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
