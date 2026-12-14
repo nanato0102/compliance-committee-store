@@ -91,7 +91,7 @@ export function Header({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="違反事例・対策グッズ・管理番号を検索（例：無礼講、CC、定時）"
+                placeholder="資材名・管理番号を検索（例：無礼講、CC）"
                 className="w-full pl-9 pr-8 py-2 bg-[#F9FAFB] border border-slate-300 rounded-xs text-sm text-[#111827] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#1B2A4A] transition-colors"
                 aria-label="違反事例・対策グッズを検索"
               />

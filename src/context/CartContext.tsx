@@ -8,11 +8,17 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { Product } from "@/data/products";
+import { PRODUCTS, Product } from "@/data/products";
 
 export interface CartItem {
   product: Product;
   quantity: number;
+}
+
+interface StoredCartEntry {
+  productId?: string;
+  product?: { id?: string };
+  quantity?: number;
 }
 
 export interface ApprovalReceipt {
@@ -44,6 +50,10 @@ const STORAGE_KEY = "compliance_committee_cart_v1";
 
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 
+const PRODUCT_MAP = new Map<string, Product>(
+  PRODUCTS.map((product) => [product.id, product])
+);
+
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
@@ -55,9 +65,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as CartItem[];
+        const parsed = JSON.parse(saved) as StoredCartEntry[];
         if (Array.isArray(parsed)) {
-          setItems(parsed);
+          const restored: CartItem[] = [];
+          for (const entry of parsed) {
+            const id = entry.productId ?? entry.product?.id;
+            const qty = Number(entry.quantity);
+            if (!id || !Number.isFinite(qty) || qty <= 0) continue;
+            const canonical = PRODUCT_MAP.get(id);
+            if (canonical) {
+              restored.push({
+                product: canonical,
+                quantity: Math.min(99, Math.floor(qty)),
+              });
+            }
+          }
+          setItems(restored);
         }
       }
     } catch {
@@ -70,7 +93,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      const serialized = items.map(({ product, quantity }) => ({
+        productId: product.id,
+        quantity,
+      }));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(serialized));
     } catch {
       // ignore storage quota errors
     }

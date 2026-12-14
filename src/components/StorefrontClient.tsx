@@ -210,6 +210,50 @@ export function StorefrontClient() {
                 onAddToCart={(item) => addItem(item, 1)}
               />
             ))}
+
+            {/* 9th Institutional Notice Card on Desktop 3-col view for balanced 3x3 grid */}
+            {selectedCategory === "すべて" &&
+              !searchQuery.trim() &&
+              filteredProducts.length % 3 === 2 && (
+                <aside className="hidden lg:flex flex-col justify-between bg-[#FAFAF8] border border-dashed border-slate-400 p-6">
+                  <div>
+                    <div className="flex items-center justify-between pb-2.5 mb-4 border-b border-slate-300 text-[11px]">
+                      <span className="font-mono font-semibold text-slate-500">
+                        NOTICE // CMP-REQ
+                      </span>
+                      <span className="text-slate-500">随時受付（架空）</span>
+                    </div>
+                    <span className="inline-block px-2 py-0.5 bg-white border border-slate-300 text-slate-600 text-[10px] font-medium mb-3">
+                      委員会からのご案内
+                    </span>
+                    <h3 className="font-document text-base font-bold text-[#1B2A4A] leading-relaxed mb-3">
+                      新規対策資材の企画立案・
+                      <br />
+                      未登録事案のご報告について
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-[1.85]">
+                      現行カタログに掲載されていない職場・会食上の新たなリスク事案（「了解しました」のスタンプ圧力、金曜17:58の定例招待等）が確認された場合は、公式窓口よりご参照ください。
+                    </p>
+                  </div>
+
+                  <div className="pt-5 mt-6 border-t border-slate-200 space-y-2">
+                    <button
+                      type="button"
+                      onClick={() => setInfoModal("whistleblower")}
+                      className="w-full py-2 px-3 bg-white hover:border-[#1B2A4A] hover:text-[#1B2A4A] border border-slate-300 text-slate-700 text-xs font-medium rounded-xs transition-colors cursor-pointer"
+                    >
+                      内部通報窓口（ダミー）を確認
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInfoModal("charter")}
+                      className="w-full py-2 px-3 bg-transparent hover:bg-slate-200/60 text-slate-600 text-xs font-medium rounded-xs transition-colors cursor-pointer"
+                    >
+                      コンプライアンス憲章を閲覧
+                    </button>
+                  </div>
+                </aside>
+              )}
           </div>
         ) : (
           <div className="bg-white border border-slate-300 p-12 text-center">

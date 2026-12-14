@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { Product, formatYen } from "@/data/products";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -23,6 +24,7 @@ export function ProductDetailModal({
   onAddToCart,
 }: ProductDetailModalProps) {
   const [quantity, setQuantity] = useState(1);
+  useBodyScrollLock(Boolean(product));
 
   useEffect(() => {
     setQuantity(1);
@@ -80,7 +82,7 @@ export function ProductDetailModal({
         </div>
 
         {/* Scrollable Content */}
-        <div className="overflow-y-auto p-6 sm:p-8 space-y-7">
+        <div className="overflow-y-auto overscroll-contain p-6 sm:p-8 space-y-7">
           {/* Top Overview Grid */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             <div className="md:col-span-5">
@@ -122,7 +124,7 @@ export function ProductDetailModal({
 
                 <h3
                   id="modal-product-title"
-                  className="font-document text-xl sm:text-2xl font-bold text-[#111827] leading-snug mb-3"
+                  className="font-document text-lg sm:text-[21px] font-bold text-[#111827] leading-snug mb-3"
                 >
                   {product.name}
                 </h3>

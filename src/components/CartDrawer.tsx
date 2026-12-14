@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatYen } from "@/data/products";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export function CartDrawer() {
   const {
@@ -24,6 +25,8 @@ export function CartDrawer() {
     clearCart,
     submitPurchaseRequest,
   } = useCart();
+
+  useBodyScrollLock(isCartOpen);
 
   useEffect(() => {
     if (!isCartOpen) return;
@@ -72,7 +75,7 @@ export function CartDrawer() {
         </div>
 
         {/* Cart Items List */}
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12 px-4">
               <div className="w-14 h-14 border border-slate-300 bg-[#F7F7F5] flex items-center justify-center mb-4">

@@ -86,7 +86,7 @@ export function Footer({ onOpenInfo }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
           <p>
             &copy; 2026 コンプライアンス委員会販売部（Compliance Committee Sales
             Division）

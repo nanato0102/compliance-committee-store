@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { X } from "lucide-react";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export type InfoModalType = "charter" | "privacy" | "whistleblower" | null;
 
@@ -11,6 +12,7 @@ interface InfoModalProps {
 }
 
 export function InfoModal({ type, onClose }: InfoModalProps) {
+  useBodyScrollLock(Boolean(type));
   useEffect(() => {
     if (!type) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -105,7 +107,7 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
           </button>
         </div>
 
-        <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+        <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto overscroll-contain">
           {content.sections.map((section) => (
             <div key={section.heading} className="space-y-1.5">
               <h3 className="font-document text-sm font-bold text-[#1B2A4A] border-b border-slate-200 pb-1">

@@ -4,9 +4,11 @@ import React, { useEffect } from "react";
 import { X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatYen } from "@/data/products";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export function ApprovalModal() {
   const { lastReceipt, closeReceipt } = useCart();
+  useBodyScrollLock(Boolean(lastReceipt));
 
   useEffect(() => {
     if (!lastReceipt) return;
@@ -55,10 +57,10 @@ export function ApprovalModal() {
         </div>
 
         {/* Formal Notice Body */}
-        <div className="overflow-y-auto p-6 sm:p-7 space-y-6 bg-white m-3 border border-slate-300">
+        <div className="overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-4 bg-white m-2.5 border border-slate-300">
           {/* Document Meta + Authentic Vermilion Hanko Stamp */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-200 pb-5">
-            <div className="space-y-1.5 text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-200 pb-4">
+            <div className="space-y-1 text-center sm:text-left">
               <p className="text-xs text-slate-600 font-mono">
                 決裁番号：{lastReceipt.approvalCode}
               </p>
@@ -74,15 +76,15 @@ export function ApprovalModal() {
             </div>
 
             {/* Traditional Vermilion Hanko Stamp */}
-            <div className="animate-stamp shrink-0 w-24 h-24 rounded-full border-[3px] border-[#991B1B] flex flex-col items-center justify-center text-[#991B1B] bg-white select-none">
-              <div className="w-[84px] h-[84px] rounded-full border border-[#991B1B] flex flex-col items-center justify-center">
-                <span className="font-document text-[10px] font-bold tracking-widest leading-none">
+            <div className="animate-stamp shrink-0 w-20 h-20 rounded-full border-[3px] border-[#991B1B] flex flex-col items-center justify-center text-[#991B1B] bg-white select-none">
+              <div className="w-[70px] h-[70px] rounded-full border border-[#991B1B] flex flex-col items-center justify-center">
+                <span className="font-document text-[9px] font-bold tracking-widest leading-none">
                   委員会
                 </span>
-                <span className="font-document text-lg font-bold tracking-widest border-y border-[#991B1B] py-0.5 my-0.5 leading-none">
+                <span className="font-document text-base font-bold tracking-widest border-y border-[#991B1B] py-0.5 my-0.5 leading-none">
                   決裁済
                 </span>
-                <span className="font-mono text-[8.5px] font-bold tracking-wider leading-none">
+                <span className="font-mono text-[7.5px] font-bold tracking-wider leading-none">
                   APPROVED
                 </span>
               </div>
@@ -90,7 +92,7 @@ export function ApprovalModal() {
           </div>
 
           {/* Required Official Approval Statement */}
-          <div className="bg-[#FAFAF8] border border-slate-300 border-l-[3px] border-l-[#1B2A4A] p-4">
+          <div className="bg-[#FAFAF8] border border-slate-300 border-l-[3px] border-l-[#1B2A4A] p-3.5">
             <p className="font-document text-sm sm:text-[15px] font-bold text-[#111827] leading-relaxed">
               コンプライアンス委員会の厳正なる審査の結果、購入が承認されました
               <span className="block mt-1.5 font-sans text-xs font-medium text-[#991B1B]">

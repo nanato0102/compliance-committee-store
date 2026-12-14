@@ -29,6 +29,10 @@ export function ProductCard({
         ? "▲"
         : "■";
 
+  const match = product.name.match(/^(.*?)(（[^）]+）)$/);
+  const baseTitle = match ? match[1] : product.name;
+  const suffixTitle = match ? match[2] : null;
+
   return (
     <article className="group bg-white border border-slate-300 hover:border-[#1B2A4A] transition-colors flex flex-col">
       {/* Top Specification Plate Visual */}
@@ -69,13 +73,16 @@ export function ProductCard({
         </div>
 
         {/* Title */}
-        <h3 className="font-document text-[15px] font-bold text-[#111827] leading-snug mb-2.5 group-hover:text-[#1B2A4A] transition-colors">
+        <h3 className="font-document text-[15px] font-bold text-[#111827] leading-[1.45] min-h-[2.8rem] mb-2.5 group-hover:text-[#1B2A4A] transition-colors">
           <button
             type="button"
             onClick={() => onSelectProduct(product)}
             className="text-left focus:outline-none cursor-pointer"
           >
-            {product.name}
+            {baseTitle}
+            {suffixTitle && (
+              <span className="inline-block">{suffixTitle}</span>
+            )}
           </button>
         </h3>
 
