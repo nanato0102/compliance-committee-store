@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <pattern id="grid4" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#CBD5E1" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="420" fill="#F1F5F9"/>
+  <rect width="640" height="420" fill="url(#grid4)"/>
+  <rect x="16" y="16" width="608" height="388" fill="none" stroke="#0F172A" stroke-width="1.5" opacity="0.25"/>
+
+  <rect x="28" y="28" width="168" height="24" rx="2" fill="#0F172A"/>
+  <text x="112" y="44" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1">SPEC // CMP-2026-004</text>
+  <text x="612" y="44" text-anchor="end" fill="#475569" font-family="sans-serif" font-size="10" font-weight="600">記録標準化資材・第3類</text>
+
+  <!-- Pad stack shadow -->
+  <rect x="194" y="68" width="260" height="304" rx="4" fill="#CBD5E1"/>
+  <rect x="190" y="64" width="260" height="304" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <!-- Top binding tape -->
+  <rect x="190" y="64" width="260" height="24" rx="2" fill="#0F172A"/>
+  <text x="320" y="80" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="1">OFFICIAL FORM // A4 50 SHEETS</text>
+
+  <!-- Document Title -->
+  <text x="320" y="114" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="15" font-weight="900">「お気持ち表明」専用 議事録</text>
+  <line x1="208" y1="124" x2="432" y2="124" stroke="#0F172A" stroke-width="1.5"/>
+
+  <!-- Meta table -->
+  <rect x="208" y="132" width="224" height="26" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <line x1="316" y1="132" x2="316" y2="158" stroke="#94A3B8" stroke-width="1"/>
+  <text x="214" y="149" fill="#475569" font-family="sans-serif" font-size="9" font-weight="700">会議名：定例（結論なし）</text>
+  <text x="322" y="149" fill="#475569" font-family="sans-serif" font-size="9" font-weight="700">日時：2026/__/__</text>
+
+  <!-- Emotion checkboxes -->
+  <text x="208" y="176" fill="#1E3A8A" font-family="sans-serif" font-size="10" font-weight="800">■ 表明されたお気持ち分類（複数選択可）</text>
+  <g font-family="sans-serif" font-size="9.5" fill="#1E293B">
+    <rect x="210" y="185" width="11" height="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <path d="M 212 190 L 215 193 L 219 187" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="226" y="194">なんとなくモヤモヤする</text>
+
+    <rect x="334" y="185" width="11" height="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <text x="350" y="194">温度感が違う</text>
+
+    <rect x="210" y="204" width="11" height="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <path d="M 212 209 L 215 212 L 219 206" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="226" y="213">違和感がある（代案なし）</text>
+
+    <rect x="334" y="204" width="11" height="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <text x="350" y="213">昔は違った</text>
+  </g>
+
+  <!-- Big log box -->
+  <text x="208" y="236" fill="#1E3A8A" font-family="sans-serif" font-size="10" font-weight="800">■ 自由記述（お気持ち本文）</text>
+  <rect x="208" y="242" width="224" height="68" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <line x1="214" y1="260" x2="426" y2="260" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="214" y1="278" x2="426" y2="278" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="214" y1="296" x2="426" y2="296" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Tiny Decision Box (the joke!) -->
+  <text x="208" y="328" fill="#64748B" font-family="sans-serif" font-size="8.5" font-weight="700">■ 決定事項・ネクストアクション（極小仕様）</text>
+  <rect x="208" y="333" width="224" height="16" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="214" y="344" fill="#991B1B" font-family="sans-serif" font-size="8">特になし（次回も継続してモヤモヤを共有予定）</text>
+
+  <text x="320" y="394" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-size="11" font-weight="600">A4縦型・50枚綴り ／ 公文書保存規格相当 上質紙90kg</text>
+</svg>

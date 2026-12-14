@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <pattern id="grid5" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#CBD5E1" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="60%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="#F1F5F9"/>
+  <rect width="640" height="420" fill="url(#grid5)"/>
+  <rect x="16" y="16" width="608" height="388" fill="none" stroke="#0F172A" stroke-width="1.5" opacity="0.25"/>
+
+  <rect x="28" y="28" width="168" height="24" rx="2" fill="#0F172A"/>
+  <text x="112" y="44" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1">SPEC // CMP-2026-005</text>
+  <text x="612" y="44" text-anchor="end" fill="#475569" font-family="sans-serif" font-size="10" font-weight="600">危機回避携帯資材・特級</text>
+
+  <!-- Card drop shadow -->
+  <rect x="136" y="96" width="380" height="232" rx="14" fill="#94A3B8" opacity="0.35"/>
+
+  <!-- Official Card -->
+  <g transform="translate(130, 88)">
+    <rect width="380" height="232" rx="12" fill="url(#cardGrad)" stroke="#D97706" stroke-width="3"/>
+    <rect x="12" y="12" width="356" height="208" rx="6" fill="none" stroke="#D97706" stroke-width="1" opacity="0.7"/>
+
+    <!-- Top gold emblem bar -->
+    <circle cx="52" cy="50" r="20" fill="none" stroke="#D97706" stroke-width="2"/>
+    <path d="M 52 36 L 62 42 L 62 52 C 62 59 52 64 52 64 C 52 64 42 59 42 52 L 42 42 Z" fill="#D97706"/>
+    <text x="84" y="46" fill="#F59E0B" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">COMPLIANCE COMMITTEE OFFICIAL CARD</text>
+    <text x="84" y="62" fill="#E2E8F0" font-family="sans-serif" font-size="11" font-weight="700">就業外安全配慮指針 第4条適用証明</text>
+
+    <!-- Main title -->
+    <rect x="28" y="84" width="324" height="54" rx="4" fill="#DC2626" fill-opacity="0.18" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="190" y="118" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="25" font-weight="900" letter-spacing="2">無礼講キャンセラー</text>
+
+    <!-- Clause body -->
+    <text x="30" y="160" fill="#CBD5E1" font-family="sans-serif" font-size="11">本証の提示により、口頭による「今日は無礼講」宣言を</text>
+    <text x="30" y="177" fill="#CBD5E1" font-family="sans-serif" font-size="11">即時無効とし、通常の就業規則および敬語運用を継続します。</text>
+
+    <!-- Serial & Gold Chip -->
+    <rect x="30" y="192" width="132" height="16" rx="2" fill="#0F172A" opacity="0.7"/>
+    <text x="38" y="203" fill="#F59E0B" font-family="monospace" font-size="9.5" font-weight="700">NO. CC-2026-8841-JP</text>
+    <text x="350" y="203" text-anchor="end" fill="#94A3B8" font-family="sans-serif" font-size="9">コンプライアンス委員会販売部</text>
+  </g>
+
+  <text x="320" y="388" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-size="11" font-weight="600">JIS標準名刺サイズ（91×55mm） ／ PVCハードカード 箔押し風仕上げ</text>
+</svg>

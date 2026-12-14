@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { CartProvider } from "@/context/CartContext";
+
+export const metadata: Metadata = {
+  title: "コンプライアンス委員会販売部 | 公式対策資材調達ポータル（デモ）",
+  description:
+    "健全な職場環境と飲み会の秩序を、物理グッズで守る。コンプライアンス委員会販売部による公式対策資材（ジョークグッズ）調達デモサイト。",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ja">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#1E3A8A] selection:text-white">
+        <CartProvider>{children}</CartProvider>
+      </body>
+    </html>
+  );
+}
