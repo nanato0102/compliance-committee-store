@@ -2,12 +2,15 @@
 
 @theme inline {
   --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-  --color-navy-950: #020617;
-  --color-navy-900: #0F172A;
-  --color-navy-800: #1E293B;
-  --color-navy-700: #1E3A8A;
-  --color-gold-600: #D97706;
-  --color-crimson-600: #DC2626;
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --color-ink-900: #111827;
+  --color-ink-700: #374151;
+  --color-ink-500: #6B7280;
+  --color-ministry-900: #1B2A4A;
+  --color-ministry-800: #263B66;
+  --color-paper-50: #F7F7F5;
+  --color-vermilion-800: #991B1B;
+  --color-ochre-700: #7C6233;
 }
 
 html {
@@ -15,29 +18,33 @@ html {
 }
 
 body {
-  background-color: #F8FAFC;
-  color: #0F172A;
+  background-color: #F7F7F5;
+  color: #111827;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+.font-document {
+  font-family: var(--font-serif);
 }
 
 @keyframes stampPop {
   0% {
     opacity: 0;
-    transform: scale(2.2) rotate(-18deg);
+    transform: scale(1.8) rotate(-14deg);
   }
-  70% {
+  75% {
     opacity: 1;
-    transform: scale(0.94) rotate(-8deg);
+    transform: scale(0.96) rotate(-7deg);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(-10deg);
+    transform: scale(1) rotate(-8deg);
   }
 }
 
 .animate-stamp {
-  animation: stampPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: stampPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes slideInRight {
@@ -50,7 +57,7 @@ body {
 }
 
 .animate-slide-in-right {
-  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes fadeIn {
@@ -63,5 +70,5 @@ body {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.2s ease-out forwards;
+  animation: fadeIn 0.18s ease-out forwards;
 }

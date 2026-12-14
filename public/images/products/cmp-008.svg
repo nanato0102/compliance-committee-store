@@ -1,51 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
-  <defs>
-    <pattern id="grid8" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#CBD5E1" stroke-width="0.6" opacity="0.5"/>
-    </pattern>
-  </defs>
-  <rect width="640" height="420" fill="#F1F5F9"/>
-  <rect width="640" height="420" fill="url(#grid8)"/>
-  <rect x="16" y="16" width="608" height="388" fill="none" stroke="#0F172A" stroke-width="1.5" opacity="0.25"/>
+  <rect width="640" height="420" fill="#FAFAF8"/>
+  <rect x="18" y="18" width="604" height="384" fill="none" stroke="#D1D5DB" stroke-width="1"/>
+  <path d="M 18 30 L 18 18 L 30 18 M 610 18 L 622 18 L 622 30 M 18 390 L 18 402 L 30 402 M 610 402 L 622 402 L 622 390" fill="none" stroke="#1B2A4A" stroke-width="1.5"/>
 
-  <rect x="28" y="28" width="168" height="24" rx="2" fill="#0F172A"/>
-  <text x="112" y="44" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1">SPEC // CMP-2026-008</text>
-  <text x="612" y="44" text-anchor="end" fill="#475569" font-family="sans-serif" font-size="10" font-weight="600">証拠保全事務資材・第2類</text>
+  <text x="34" y="42" fill="#6B7280" font-family="monospace" font-size="10" font-weight="600" letter-spacing="0.8">FIG.08 // CMP-2026-008</text>
+  <text x="606" y="42" text-anchor="end" fill="#6B7280" font-family="sans-serif" font-size="10">証拠保全事務資材・第2類</text>
 
-  <!-- Memo sheet -->
-  <rect x="86" y="96" width="330" height="244" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
-  <text x="106" y="124" fill="#94A3B8" font-family="sans-serif" font-size="11">口頭指示メモ（廊下でのすれ違いざま等）</text>
-  <line x1="106" y1="136" x2="396" y2="136" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Memo paper -->
+  <rect x="86" y="92" width="330" height="248" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="106" y="120" fill="#6B7280" font-family="sans-serif" font-size="10.5">口頭指示記録メモ（廊下でのすれ違いざま等）</text>
+  <line x1="106" y1="132" x2="396" y2="132" stroke="#E5E7EB" stroke-width="1"/>
 
-  <!-- Crimson Stamp Impression -->
-  <g transform="translate(106, 152) rotate(-2)">
-    <rect width="286" height="162" rx="4" fill="#FEF2F2" fill-opacity="0.5" stroke="#DC2626" stroke-width="3"/>
-    <rect x="6" y="6" width="274" height="150" rx="2" fill="none" stroke="#DC2626" stroke-width="1"/>
-    <rect x="6" y="6" width="274" height="30" fill="#DC2626"/>
-    <text x="143" y="26" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="900" letter-spacing="2">【言質取得済・即時証拠記録】</text>
+  <!-- Subdued Vermilion Stamp Impression -->
+  <g transform="translate(108, 150) rotate(-1.5)">
+    <rect width="284" height="160" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+    <rect x="5" y="5" width="274" height="150" fill="none" stroke="#991B1B" stroke-width="0.8"/>
+    <rect x="5" y="5" width="274" height="28" fill="#991B1B"/>
+    <text x="142" y="24" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="13" font-weight="700" letter-spacing="1.5">【言質取得済・即時証拠記録】</text>
 
-    <line x1="6" y1="68" x2="280" y2="68" stroke="#DC2626" stroke-width="1"/>
-    <line x1="6" y1="104" x2="280" y2="104" stroke="#DC2626" stroke-width="1"/>
-    <line x1="143" y1="104" x2="143" y2="156" stroke="#DC2626" stroke-width="1"/>
+    <line x1="5" y1="66" x2="279" y2="66" stroke="#991B1B" stroke-width="0.8"/>
+    <line x1="5" y1="102" x2="279" y2="102" stroke="#991B1B" stroke-width="0.8"/>
+    <line x1="142" y1="102" x2="142" y2="155" stroke="#991B1B" stroke-width="0.8"/>
 
-    <text x="16" y="56" fill="#DC2626" font-family="sans-serif" font-size="11" font-weight="700">発言日時：2026年 ＿＿月 ＿＿日 ＿＿時＿＿分</text>
-    <text x="16" y="90" fill="#DC2626" font-family="sans-serif" font-size="11" font-weight="700">指示内容：「いい感じにしておいて」等</text>
-    <text x="16" y="124" fill="#DC2626" font-family="sans-serif" font-size="10" font-weight="700">発言者サイン欄：</text>
-    <text x="16" y="146" fill="#FCA5A5" font-family="sans-serif" font-size="10">（＿＿＿＿＿＿＿＿＿）</text>
-    <text x="154" y="124" fill="#DC2626" font-family="sans-serif" font-size="10" font-weight="700">第三者証人欄：</text>
-    <text x="154" y="146" fill="#FCA5A5" font-family="sans-serif" font-size="10">（＿＿＿＿＿＿＿＿＿）</text>
+    <text x="16" y="54" fill="#991B1B" font-family="sans-serif" font-size="10.5">発言日時：2026年 ＿＿月 ＿＿日 ＿＿時＿＿分</text>
+    <text x="16" y="88" fill="#991B1B" font-family="sans-serif" font-size="10.5">指示内容：「いい感じにしておいて」等</text>
+    <text x="16" y="122" fill="#991B1B" font-family="sans-serif" font-size="9.5">発言者確認印：</text>
+    <text x="16" y="144" fill="#DC2626" opacity="0.45" font-family="sans-serif" font-size="9.5">（＿＿＿＿＿＿＿＿＿）</text>
+    <text x="152" y="122" fill="#991B1B" font-family="sans-serif" font-size="9.5">第三者証人欄：</text>
+    <text x="152" y="144" fill="#DC2626" opacity="0.45" font-family="sans-serif" font-size="9.5">（＿＿＿＿＿＿＿＿＿）</text>
   </g>
 
-  <!-- Self-inking stamp body illustration on the right -->
-  <g transform="translate(442, 118)">
-    <rect x="26" y="0" width="76" height="44" rx="14" fill="#0F172A"/>
-    <rect x="44" y="42" width="40" height="32" fill="#334155"/>
-    <rect x="8" y="72" width="112" height="110" rx="8" fill="#1E3A8A" stroke="#0F172A" stroke-width="2.5"/>
-    <rect x="22" y="102" width="84" height="46" rx="4" fill="#FFFFFF"/>
-    <text x="64" y="123" text-anchor="middle" fill="#DC2626" font-family="sans-serif" font-size="11" font-weight="900">言質証拠印</text>
-    <text x="64" y="139" text-anchor="middle" fill="#0F172A" font-family="monospace" font-size="9" font-weight="700">CMP-008</text>
-    <rect x="14" y="182" width="100" height="16" rx="3" fill="#DC2626"/>
+  <!-- Minimalist Stamp Body -->
+  <g transform="translate(446, 118)">
+    <rect x="26" y="0" width="74" height="42" rx="10" fill="#1F2937"/>
+    <rect x="44" y="42" width="38" height="28" fill="#4B5563"/>
+    <rect x="8" y="70" width="110" height="108" rx="4" fill="#1B2A4A" stroke="#111827" stroke-width="1.5"/>
+    <rect x="22" y="100" width="82" height="44" fill="#FFFFFF"/>
+    <text x="63" y="120" text-anchor="middle" fill="#991B1B" font-family="serif" font-size="11" font-weight="700">言質証拠印</text>
+    <text x="63" y="136" text-anchor="middle" fill="#374151" font-family="monospace" font-size="8.5">CMP-008</text>
+    <rect x="14" y="178" width="98" height="14" fill="#991B1B"/>
   </g>
 
-  <text x="320" y="388" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-size="11" font-weight="600">浸透印（約3,000回押印可能） ／ 委員会指定クリムゾン顔料インク</text>
+  <text x="320" y="384" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="10.5">浸透印（約3,000回押印可能） ／ 印面 W48mm × H28mm ／ 耐水朱色顔料</text>
 </svg>

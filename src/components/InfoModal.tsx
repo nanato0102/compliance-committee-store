@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { BookOpen, Lock, PhoneCall, X } from "lucide-react";
+import { X } from "lucide-react";
 
 export type InfoModalType = "charter" | "privacy" | "whistleblower" | null;
 
@@ -24,7 +24,6 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
 
   const content = {
     charter: {
-      icon: BookOpen,
       enTitle: "Compliance Committee Charter",
       title: "コンプライアンス委員会販売部 憲章",
       sections: [
@@ -43,7 +42,6 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
       ],
     },
     privacy: {
-      icon: Lock,
       enTitle: "Privacy & Security Policy",
       title: "プライバシーポリシー（デモサイト規定）",
       sections: [
@@ -62,7 +60,6 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
       ],
     },
     whistleblower: {
-      icon: PhoneCall,
       enTitle: "Internal Whistleblowing Hotline (Dummy)",
       title: "内部通報窓口（ダミーリンク）",
       sections: [
@@ -78,57 +75,54 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
     },
   }[type];
 
-  const Icon = content.icon;
-
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 animate-fade-in"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-white rounded-lg shadow-2xl border border-slate-300 overflow-hidden"
+        className="w-full max-w-lg bg-white shadow-2xl border border-slate-400 border-t-4 border-t-[#1B2A4A] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#0F172A] text-white px-5 py-4 border-b-2 border-[#D97706] flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <Icon className="w-5 h-5 text-amber-400" />
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.16em] text-amber-400 uppercase">
-                {content.enTitle}
-              </p>
-              <h2 className="text-base font-black">{content.title}</h2>
-            </div>
+        <div className="bg-white px-6 py-4 border-b border-slate-300 flex items-center justify-between">
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.16em] text-slate-500 uppercase">
+              {content.enTitle}
+            </p>
+            <h2 className="font-document text-base font-bold text-[#111827]">
+              {content.title}
+            </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-white cursor-pointer"
+            className="p-1.5 text-slate-500 hover:text-[#111827] hover:bg-slate-100 cursor-pointer"
             aria-label="閉じる"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+        <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
           {content.sections.map((section) => (
             <div key={section.heading} className="space-y-1.5">
-              <h3 className="text-sm font-black text-[#0F172A] border-l-4 border-[#1E3A8A] pl-2.5">
+              <h3 className="font-document text-sm font-bold text-[#1B2A4A] border-b border-slate-200 pb-1">
                 {section.heading}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed pl-3.5">
+              <p className="text-xs sm:text-sm text-slate-700 leading-[1.85]">
                 {section.body}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="bg-slate-50 border-t border-slate-200 px-6 py-3.5 flex justify-end">
+        <div className="bg-[#F7F7F5] border-t border-slate-300 px-6 py-3.5 flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded bg-[#0F172A] hover:bg-[#1E3A8A] text-white text-xs font-bold transition-colors cursor-pointer"
+            className="px-5 py-2 bg-[#1B2A4A] hover:bg-[#263B66] text-white text-xs font-medium rounded-xs transition-colors cursor-pointer"
           >
             確認して閉じる
           </button>
