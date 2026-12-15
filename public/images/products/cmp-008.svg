@@ -1,56 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
   <defs>
-    <pattern id="hatch8" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <pattern id="hatch8b" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="6" stroke="#9CA3AF" stroke-width="0.8"/>
     </pattern>
   </defs>
   <rect width="640" height="420" fill="#FFFFFF"/>
   <rect x="16" y="16" width="608" height="388" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
 
-  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第8図】印影実寸イメージおよび本体外形図</text>
+  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第8図】折りたたみエコバッグ 正面展開図および収納形態図</text>
   <text x="610" y="38" text-anchor="end" fill="#4B5563" font-family="monospace" font-size="10">図番 CMP-2026-008</text>
 
-  <!-- Stamp Impression Area (Left) -->
-  <g transform="translate(64, 114)">
-    <!-- Width dimension: 48mm -->
-    <line x1="0" y1="-22" x2="300" y2="-22" stroke="#6B7280" stroke-width="0.8"/>
-    <line x1="0" y1="-28" x2="0" y2="-4" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-    <line x1="300" y1="-28" x2="300" y2="-4" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-    <path d="M 0 -22 L 8 -25 L 8 -19 Z M 300 -22 L 292 -25 L 292 -19 Z" fill="#6B7280"/>
-    <rect x="108" y="-31" width="84" height="16" fill="#FFFFFF"/>
-    <text x="150" y="-19" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10">印面幅 48 mm</text>
+  <!-- Left: Full Tote Bag Elevation -->
+  <g transform="translate(88, 68)">
+    <!-- Width dimension: 380mm -->
+    <line x1="0" y1="268" x2="244" y2="268" stroke="#6B7280" stroke-width="0.8"/>
+    <path d="M 0 268 L 8 265 L 8 271 Z M 244 268 L 236 265 L 236 271 Z" fill="#6B7280"/>
+    <rect x="80" y="259" width="84" height="16" fill="#FFFFFF"/>
+    <text x="122" y="271" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10">幅 380 mm</text>
 
-    <!-- Vermilion Stamp Impression -->
-    <rect width="300" height="174" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
-    <rect x="5" y="5" width="290" height="164" fill="none" stroke="#991B1B" stroke-width="0.8"/>
-    <rect x="5" y="5" width="290" height="28" fill="#991B1B"/>
-    <text x="150" y="24" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="13" font-weight="700" letter-spacing="1.5">【言質記録・口頭指示確認印】</text>
+    <!-- Height dimension left: 420mm -->
+    <line x1="-20" y1="68" x2="-20" y2="252" stroke="#6B7280" stroke-width="0.8"/>
+    <line x1="-26" y1="68" x2="-4" y2="68" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <line x1="-26" y1="252" x2="-4" y2="252" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <text x="-24" y="164" text-anchor="end" fill="#374151" font-family="sans-serif" font-size="9.5">高 420</text>
 
-    <line x1="5" y1="68" x2="295" y2="68" stroke="#991B1B" stroke-width="0.8"/>
-    <line x1="5" y1="106" x2="295" y2="106" stroke="#991B1B" stroke-width="0.8"/>
-    <line x1="150" y1="106" x2="150" y2="169" stroke="#991B1B" stroke-width="0.8"/>
+    <!-- Handles -->
+    <path d="M 48 68 L 48 28 Q 48 6 70 6 L 86 6 L 86 68" fill="none" stroke="#111827" stroke-width="1.6"/>
+    <path d="M 158 68 L 158 6 L 174 6 Q 196 6 196 28 L 196 68" fill="none" stroke="#111827" stroke-width="1.6"/>
+    <path d="M 86 6 Q 122 14 158 6" fill="none" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="3 3"/>
 
-    <text x="16" y="55" fill="#991B1B" font-family="sans-serif" font-size="10.5">日時：令和8年 ＿＿月＿＿日 ＿＿時＿＿分</text>
-    <text x="16" y="92" fill="#991B1B" font-family="sans-serif" font-size="10.5">指示概要：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</text>
-    <text x="16" y="126" fill="#991B1B" font-family="sans-serif" font-size="9.5">発言者確認印：</text>
-    <text x="160" y="126" fill="#991B1B" font-family="sans-serif" font-size="9.5">第三者証人欄：</text>
+    <!-- Bag Body -->
+    <rect x="0" y="68" width="244" height="184" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <!-- Gusset bottom fold dashed line -->
+    <line x1="0" y1="230" x2="244" y2="230" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="5 3"/>
+    <!-- Internal storage pocket dashed outline -->
+    <rect x="164" y="78" width="66" height="62" fill="none" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="197" y="112" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8">内収納袋</text>
 
-    <text x="150" y="198" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（印影見本・朱色顔料）</text>
+    <!-- Subtle Official Print on Bag Front -->
+    <rect x="20" y="148" width="204" height="62" fill="none" stroke="#374151" stroke-width="0.9"/>
+    <text x="122" y="172" text-anchor="middle" fill="#111827" font-family="serif" font-size="13.5" font-weight="700">社外秘は入っていません</text>
+    <text x="122" y="191" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="8.2">※本袋内に機密書類・貸与PCは格納されておりません</text>
+    <text x="122" y="203" text-anchor="middle" fill="#6B7280" font-family="serif" font-size="7.5">コンプライアンス委員会販売部</text>
+
+    <text x="122" y="288" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（展開正面図・耐荷重 約10kg）</text>
   </g>
 
-  <!-- Stamp Body Outline (Right) -->
-  <g transform="translate(432, 114)">
-    <rect x="34" y="0" width="72" height="36" rx="10" fill="url(#hatch8)" stroke="#111827" stroke-width="1.6"/>
-    <rect x="52" y="36" width="36" height="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
-    <rect x="12" y="60" width="116" height="100" rx="3" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
-    <rect x="28" y="88" width="84" height="40" fill="none" stroke="#374151" stroke-width="1"/>
-    <text x="70" y="106" text-anchor="middle" fill="#111827" font-family="serif" font-size="10.5" font-weight="700">言質証拠印</text>
-    <text x="70" y="121" text-anchor="middle" fill="#4B5563" font-family="monospace" font-size="8.5">CMP-2026-008</text>
-    <rect x="18" y="160" width="104" height="14" fill="url(#hatch8)" stroke="#111827" stroke-width="1.4"/>
+  <!-- Right: Folded Compact Pocket State -->
+  <g transform="translate(410, 128)">
+    <!-- Width dimension -->
+    <line x1="0" y1="-16" x2="146" y2="-16" stroke="#6B7280" stroke-width="0.8"/>
+    <path d="M 0 -16 L 8 -19 L 8 -13 Z M 146 -16 L 138 -19 L 138 -13 Z" fill="#6B7280"/>
+    <rect x="38" y="-25" width="70" height="16" fill="#FFFFFF"/>
+    <text x="73" y="-13" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9.5">120 mm</text>
 
-    <text x="70" y="198" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（浸透印本体 正面図）</text>
+    <rect width="146" height="154" rx="6" fill="url(#hatch8b)" stroke="#111827" stroke-width="1.6"/>
+    <rect x="12" y="12" width="122" height="130" rx="3" fill="#FFFFFF" stroke="#374151" stroke-width="0.9"/>
+    <line x1="12" y1="38" x2="134" y2="38" stroke="#111827" stroke-width="1"/>
+    <circle cx="73" cy="25" r="4" fill="none" stroke="#111827" stroke-width="1.2"/>
+    <text x="73" y="78" text-anchor="middle" fill="#111827" font-family="serif" font-size="12" font-weight="700">一体型収納時</text>
+    <text x="73" y="98" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9.5">120 × 130 mm</text>
+    <text x="73" y="116" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8.5">通勤鞄常備サイズ</text>
+
+    <text x="73" y="178" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（折りたたみ収納図）</text>
   </g>
 
   <line x1="30" y1="370" x2="610" y2="370" stroke="#D1D5DB" stroke-width="0.8"/>
-  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">印面：幅48mm × 高さ28mm ／ 連続押印目安：約3,000回 ／ 耐水朱色顔料インク内蔵</text>
+  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">展開：380×420×マチ120mm ／ 耐荷重約10kg ／ 撥水リップストップポリエステル</text>
 </svg>

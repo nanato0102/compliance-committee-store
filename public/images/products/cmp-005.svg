@@ -1,60 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
   <defs>
-    <pattern id="hatch5" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <pattern id="hatch5b" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="6" stroke="#9CA3AF" stroke-width="0.8"/>
     </pattern>
   </defs>
   <rect width="640" height="420" fill="#FFFFFF"/>
   <rect x="16" y="16" width="608" height="388" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
 
-  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第5図】表面印字仕様および断面図（JIS標準名刺判）</text>
+  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第5図】公式お詫びのし紙 展開図および表書き3種見本（10枚入）</text>
   <text x="610" y="38" text-anchor="end" fill="#4B5563" font-family="monospace" font-size="10">図番 CMP-2026-005</text>
 
-  <!-- Dimension top: W91mm -->
-  <line x1="132" y1="74" x2="508" y2="74" stroke="#6B7280" stroke-width="0.8"/>
-  <line x1="132" y1="68" x2="132" y2="96" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-  <line x1="508" y1="68" x2="508" y2="96" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-  <path d="M 132 74 L 140 71 L 140 77 Z M 508 74 L 500 71 L 500 77 Z" fill="#6B7280"/>
-  <rect x="280" y="65" width="80" height="16" fill="#FFFFFF"/>
-  <text x="320" y="77" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10">幅 91 mm</text>
+  <!-- Main Noshi Sheet Diagram -->
+  <g transform="translate(64, 82)">
+    <!-- Width dimension -->
+    <line x1="0" y1="-16" x2="340" y2="-16" stroke="#6B7280" stroke-width="0.8"/>
+    <path d="M 0 -16 L 8 -19 L 8 -13 Z M 340 -16 L 332 -19 L 332 -13 Z" fill="#6B7280"/>
+    <rect x="122" y="-25" width="96" height="16" fill="#FFFFFF"/>
+    <text x="170" y="-13" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9.5">A4横 幅 297 mm</text>
 
-  <!-- Card Outline -->
-  <g transform="translate(132, 96)">
-    <rect width="376" height="224" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
-    <rect x="12" y="12" width="352" height="200" rx="2" fill="none" stroke="#111827" stroke-width="0.9"/>
-    <rect x="16" y="16" width="344" height="192" fill="none" stroke="#9CA3AF" stroke-width="0.6"/>
+    <rect width="340" height="240" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
 
-    <!-- Minimal monochrome crest -->
-    <circle cx="48" cy="48" r="15" fill="none" stroke="#111827" stroke-width="1.2"/>
-    <path d="M 48 38 L 55 42 L 55 49 C 55 54 48 58 48 58 C 48 58 41 54 41 49 L 41 42 Z" fill="none" stroke="#111827" stroke-width="1.2"/>
+    <!-- Vertical fold guide lines for wrapping snack box -->
+    <line x1="58" y1="0" x2="58" y2="240" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="4 4"/>
+    <line x1="282" y1="0" x2="282" y2="240" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="4 4"/>
 
-    <text x="74" y="45" fill="#4B5563" font-family="serif" font-size="10">コンプライアンス委員会販売部 認定証票</text>
-    <text x="74" y="61" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">就業外安全配慮指針 第4条適用証明</text>
+    <!-- Mizuhiki horizontal lines -->
+    <line x1="0" y1="116" x2="340" y2="116" stroke="#111827" stroke-width="1.4"/>
+    <line x1="0" y1="120" x2="340" y2="120" stroke="#111827" stroke-width="0.8"/>
+    <line x1="0" y1="124" x2="340" y2="124" stroke="#991B1B" stroke-width="1.2"/>
 
-    <line x1="28" y1="74" x2="348" y2="74" stroke="#374151" stroke-width="0.8"/>
+    <!-- Minimalist center knot -->
+    <circle cx="170" cy="120" r="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>
+    <path d="M 162 120 Q 170 112 178 120 Q 170 128 162 120 Z" fill="none" stroke="#991B1B" stroke-width="1.2"/>
 
-    <!-- Main title box -->
-    <rect x="28" y="88" width="320" height="46" fill="url(#hatch5)" stroke="#111827" stroke-width="1.2"/>
-    <rect x="34" y="94" width="308" height="34" fill="#FFFFFF"/>
-    <text x="188" y="119" text-anchor="middle" fill="#111827" font-family="serif" font-size="22" font-weight="700" letter-spacing="3">無礼講キャンセラー</text>
+    <!-- Top header text (Vertical-feel centered) -->
+    <text x="170" y="54" text-anchor="middle" fill="#111827" font-family="serif" font-size="18" font-weight="700" letter-spacing="2">大変申し訳</text>
+    <text x="170" y="80" text-anchor="middle" fill="#111827" font-family="serif" font-size="18" font-weight="700" letter-spacing="2">ございません</text>
 
-    <text x="30" y="156" fill="#111827" font-family="sans-serif" font-size="10.5">本証の提示により、口頭による「今日は無礼講」宣言を</text>
-    <text x="30" y="173" fill="#111827" font-family="sans-serif" font-size="10.5">無効とし、通常の就業規則および敬語運用を継続します。</text>
+    <!-- Bottom sender line -->
+    <text x="170" y="166" text-anchor="middle" fill="#4B5563" font-family="serif" font-size="12">＿＿＿＿＿＿＿＿＿＿</text>
+    <text x="170" y="186" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="9">（部署名・氏名記入欄）</text>
 
-    <text x="30" y="198" fill="#4B5563" font-family="monospace" font-size="9">連番：CC-2026-8841</text>
-    <text x="346" y="198" text-anchor="end" fill="#4B5563" font-family="serif" font-size="9">コンプライアンス委員会販売部</text>
+    <!-- Small fold label -->
+    <text x="29" y="226" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8.5">折込代</text>
+    <text x="311" y="226" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8.5">折込代</text>
+
+    <text x="170" y="262" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（展開図・市販菓子箱巻付用）</text>
   </g>
 
-  <!-- Right height dimension: H55mm -->
-  <line x1="530" y1="96" x2="530" y2="320" stroke="#6B7280" stroke-width="0.8"/>
-  <line x1="508" y1="96" x2="536" y2="96" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-  <line x1="508" y1="320" x2="536" y2="320" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-  <text x="538" y="212" fill="#374151" font-family="sans-serif" font-size="10">高さ 55 mm</text>
+  <!-- Right: 3 Included Variants Legend -->
+  <g transform="translate(432, 82)">
+    <rect width="166" height="240" fill="#FFFFFF" stroke="#374151" stroke-width="1"/>
+    <rect width="166" height="28" fill="#111827"/>
+    <text x="83" y="19" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="11" font-weight="700">収録表書き（3種・10枚）</text>
 
-  <!-- Thickness bar underneath -->
-  <rect x="132" y="338" width="376" height="6" fill="url(#hatch5)" stroke="#111827" stroke-width="1"/>
-  <text x="518" y="345" fill="#374151" font-family="sans-serif" font-size="9.5">厚 0.76 mm（PVC）</text>
+    <g transform="translate(14, 46)">
+      <rect width="138" height="48" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
+      <text x="69" y="22" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">大変申し訳ございません</text>
+      <text x="69" y="39" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9">4枚入（標準謝罪用）</text>
+    </g>
+
+    <g transform="translate(14, 108)">
+      <rect width="138" height="48" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
+      <text x="69" y="22" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">確認漏れのお詫び</text>
+      <text x="69" y="39" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9">3枚入（軽微ミス用）</text>
+    </g>
+
+    <g transform="translate(14, 170)">
+      <rect width="138" height="48" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
+      <text x="69" y="22" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">ご査収ください</text>
+      <text x="69" y="39" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9">3枚入（汎用・差し入れ）</text>
+    </g>
+  </g>
 
   <line x1="30" y1="370" x2="610" y2="370" stroke="#D1D5DB" stroke-width="0.8"/>
-  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">規格：JIS名刺判（91×55mm）／ 材質：硬質マットPVC ／ 半透明保護スリーブ1枚付属</text>
+  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">寸法：A4横（297×210mm）／ 奉書紙風マット紙70kg ／ 裏面カット・折り位置ガイド付</text>
 </svg>

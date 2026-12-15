@@ -1,60 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
   <defs>
-    <pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <pattern id="hatch2b" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="6" stroke="#9CA3AF" stroke-width="0.8"/>
     </pattern>
   </defs>
   <rect width="640" height="420" fill="#FFFFFF"/>
   <rect x="16" y="16" width="608" height="388" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
 
-  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第2図】正面図および右側面断面図（L字自立式）</text>
+  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第2図】抽選封筒および座席番号札 構成図（30名対応）</text>
   <text x="610" y="38" text-anchor="end" fill="#4B5563" font-family="monospace" font-size="10">図番 CMP-2026-002</text>
 
-  <!-- Front Elevation -->
-  <g transform="translate(56, 108)">
-    <!-- Top width dimension -->
-    <line x1="0" y1="-22" x2="364" y2="-22" stroke="#6B7280" stroke-width="0.8"/>
-    <line x1="0" y1="-28" x2="0" y2="-4" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-    <line x1="364" y1="-28" x2="364" y2="-4" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-    <path d="M 0 -22 L 8 -25 L 8 -19 Z M 364 -22 L 356 -25 L 356 -19 Z" fill="#6B7280"/>
-    <rect x="142" y="-31" width="80" height="16" fill="#FFFFFF"/>
-    <text x="182" y="-19" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10">幅 180 mm</text>
-
-    <!-- Main plate -->
-    <rect width="364" height="190" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
-    <rect x="12" y="12" width="340" height="166" fill="none" stroke="#374151" stroke-width="0.9"/>
-    <line x1="28" y1="44" x2="336" y2="44" stroke="#9CA3AF" stroke-width="0.8"/>
-    <text x="182" y="34" text-anchor="middle" fill="#4B5563" font-family="serif" font-size="10" letter-spacing="2">会議適正化資材・主観発言検知表示板</text>
-    <text x="182" y="96" text-anchor="middle" fill="#111827" font-family="serif" font-size="23" font-weight="700">それ、個人の感想</text>
-    <text x="182" y="130" text-anchor="middle" fill="#111827" font-family="serif" font-size="23" font-weight="700">ですよね？</text>
-    <text x="182" y="162" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9.5">※客観的データおよび一次情報に基づく議論にご協力ください</text>
-
-    <!-- Stand foot front edge -->
-    <rect x="0" y="190" width="364" height="10" fill="url(#hatch2)" stroke="#111827" stroke-width="1.4"/>
-    <text x="182" y="224" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（正面図）</text>
+  <!-- Left: Official Draw Envelope -->
+  <g transform="translate(64, 92)">
+    <rect width="196" height="236" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <!-- Flap dashed fold -->
+    <path d="M 0 0 L 98 44 L 196 0" fill="url(#hatch2b)" stroke="#111827" stroke-width="1.1"/>
+    <rect x="26" y="68" width="144" height="126" fill="none" stroke="#374151" stroke-width="0.9"/>
+    <text x="98" y="96" text-anchor="middle" fill="#4B5563" font-family="serif" font-size="10">委員会公認</text>
+    <text x="98" y="124" text-anchor="middle" fill="#111827" font-family="serif" font-size="17" font-weight="700" letter-spacing="2">公明正大</text>
+    <text x="98" y="150" text-anchor="middle" fill="#111827" font-family="serif" font-size="14" font-weight="700">席替え抽選袋</text>
+    <line x1="44" y1="164" x2="152" y2="164" stroke="#9CA3AF" stroke-width="0.8"/>
+    <text x="98" y="182" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9">A〜E卓・計30席対応</text>
+    <text x="98" y="256" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（抽選用封筒・角5判）</text>
   </g>
 
-  <!-- Side Cross-Section Diagram -->
-  <g transform="translate(476, 108)">
-    <!-- L-shape profile -->
-    <path d="M 38 0 L 48 0 L 22 190 L 98 190 L 98 200 L 10 200 L 38 0 Z" fill="url(#hatch2)" stroke="#111827" stroke-width="1.6"/>
-    <!-- Height dimension -->
-    <line x1="-18" y1="0" x2="-18" y2="200" stroke="#6B7280" stroke-width="0.8"/>
-    <line x1="-24" y1="0" x2="34" y2="0" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-    <line x1="-24" y1="200" x2="6" y2="200" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-    <text x="-22" y="104" text-anchor="end" fill="#374151" font-family="sans-serif" font-size="9.5">高 85</text>
+  <!-- Right: Seat Number Lottery Cards -->
+  <g transform="translate(316, 86)">
+    <!-- Dimension top -->
+    <line x1="0" y1="-16" x2="256" y2="-16" stroke="#6B7280" stroke-width="0.8"/>
+    <path d="M 0 -16 L 8 -19 L 8 -13 Z M 256 -16 L 248 -19 L 248 -13 Z" fill="#6B7280"/>
+    <rect x="92" y="-25" width="72" height="16" fill="#FFFFFF"/>
+    <text x="128" y="-13" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9.5">札幅 80 mm</text>
 
-    <!-- Thickness callout -->
-    <line x1="48" y1="28" x2="88" y2="28" stroke="#374151" stroke-width="0.8"/>
-    <text x="92" y="32" fill="#374151" font-family="sans-serif" font-size="9.5">厚5mm</text>
+    <!-- Card 1 -->
+    <g transform="translate(0, 8)">
+      <rect width="256" height="68" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+      <rect x="8" y="8" width="66" height="52" fill="#111827"/>
+      <text x="41" y="40" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="18" font-weight="700">A卓</text>
+      <text x="92" y="34" fill="#111827" font-family="serif" font-size="18" font-weight="700">座席番号：1番</text>
+      <text x="92" y="53" fill="#4B5563" font-family="sans-serif" font-size="9">※厳正抽選結果につき異議申立不可</text>
+    </g>
 
-    <!-- Angle arc -->
-    <path d="M 48 190 A 26 26 0 0 0 28 164" fill="none" stroke="#6B7280" stroke-width="0.9"/>
-    <text x="54" y="176" fill="#374151" font-family="sans-serif" font-size="9.5">78°</text>
+    <!-- Card 2 -->
+    <g transform="translate(0, 88)">
+      <rect width="256" height="68" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+      <rect x="8" y="8" width="66" height="52" fill="url(#hatch2b)" stroke="#111827" stroke-width="1"/>
+      <text x="41" y="40" text-anchor="middle" fill="#111827" font-family="serif" font-size="18" font-weight="700">B卓</text>
+      <text x="92" y="34" fill="#111827" font-family="serif" font-size="18" font-weight="700">座席番号：4番</text>
+      <text x="92" y="53" fill="#4B5563" font-family="sans-serif" font-size="9">社内会食規範 第19条（配席の公正）</text>
+    </g>
 
-    <text x="52" y="224" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（側面断面図）</text>
+    <!-- Card 3 (Blank spare) -->
+    <g transform="translate(0, 168)">
+      <rect width="256" height="68" rx="2" fill="#FFFFFF" stroke="#111827" stroke-width="1.4" stroke-dasharray="5 3"/>
+      <rect x="8" y="8" width="66" height="52" fill="none" stroke="#6B7280" stroke-width="1"/>
+      <text x="41" y="39" text-anchor="middle" fill="#6B7280" font-family="serif" font-size="13">＿卓</text>
+      <text x="92" y="34" fill="#374151" font-family="serif" font-size="15">予備記入札（6枚同梱）</text>
+      <text x="92" y="53" fill="#6B7280" font-family="sans-serif" font-size="9">増員・臨時席・個室対応用</text>
+    </g>
+
+    <text x="128" y="262" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（座席抽選札・厚口透け防止紙）</text>
   </g>
 
   <line x1="30" y1="370" x2="610" y2="370" stroke="#D1D5DB" stroke-width="0.8"/>
-  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">材質：高透過キャスト・アクリル（厚5mm）／ 表面レーザー彫刻・墨入れ仕上 ／ 質量：約145g</text>
+  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">内容：A〜E卓×6席（計30枚）＋予備無地札6枚 ＋ 角5抽選封筒1枚 ／ 厚口上質紙180kg</text>
 </svg>
