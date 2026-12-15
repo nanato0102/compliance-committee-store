@@ -8,7 +8,14 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { PRODUCTS, Product } from "@/data/products";
+import {
+  BUDGET_ACCOUNTS,
+  DEPARTMENTS,
+  PRODUCTS,
+  Product,
+  USE_CASES,
+  formatWarekiDateTime,
+} from "@/data/products";
 
 export interface CartItem {
   product: Product;
@@ -21,9 +28,17 @@ interface StoredCartEntry {
   quantity?: number;
 }
 
+export interface PurchaseRequestMeta {
+  department: string;
+  useCase: string;
+  budgetAccount: string;
+}
+
 export interface ApprovalReceipt {
   approvalCode: string;
   approvedAt: string;
+  approvedDateShort: string;
+  meta: PurchaseRequestMeta;
   items: CartItem[];
   totalPrice: number;
   totalItems: number;
@@ -42,7 +57,7 @@ interface CartContextValue {
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
-  submitPurchaseRequest: () => void;
+  submitPurchaseRequest: (meta?: Partial<PurchaseRequestMeta>) => void;
   closeReceipt: () => void;
 }
 
@@ -157,29 +172,32 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [items]
   );
 
-  const submitPurchaseRequest = useCallback(() => {
-    if (items.length === 0) return;
-    const randomNum = Math.floor(100000 + Math.random() * 900000);
-    const now = new Date();
-    const formattedDate = now.toLocaleString("ja-JP", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-    });
+  const submitPurchaseRequest = useCallback(
+    (meta?: Partial<PurchaseRequestMeta>) => {
+      if (items.length === 0) return;
+      const randomNum = Math.floor(100000 + Math.random() * 900000);
+      const now = new Date();
+      const reiwa = Math.max(1, now.getFullYear() - 2018);
+      const shortDate = `R${reiwa}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
 
-    setLastReceipt({
-      approvalCode: `APR-2026-${randomNum}`,
-      approvedAt: formattedDate,
-      items: [...items],
-      totalPrice,
-      totalItems,
-    });
-    setItems([]);
-    setIsCartOpen(false);
-  }, [items, totalItems, totalPrice]);
+      setLastReceipt({
+        approvalCode: `決裁第2026-${randomNum}号`,
+        approvedAt: formatWarekiDateTime(now),
+        approvedDateShort: shortDate,
+        meta: {
+          department: meta?.department || DEPARTMENTS[0],
+          useCase: meta?.useCase || USE_CASES[0],
+          budgetAccount: meta?.budgetAccount || BUDGET_ACCOUNTS[0],
+        },
+        items: [...items],
+        totalPrice,
+        totalItems,
+      });
+      setItems([]);
+      setIsCartOpen(false);
+    },
+    [items, totalItems, totalPrice]
+  );
 
   const openCart = useCallback(() => {
     setToastMessage(null);

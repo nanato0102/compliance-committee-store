@@ -1,56 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
-  <rect width="640" height="420" fill="#FAFAF8"/>
-  <rect x="18" y="18" width="604" height="384" fill="none" stroke="#D1D5DB" stroke-width="1"/>
-  <path d="M 18 30 L 18 18 L 30 18 M 610 18 L 622 18 L 622 30 M 18 390 L 18 402 L 30 402 M 610 402 L 622 402 L 622 390" fill="none" stroke="#1B2A4A" stroke-width="1.5"/>
+  <defs>
+    <pattern id="hatch4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9CA3AF" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="420" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="608" height="388" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
 
-  <text x="34" y="42" fill="#6B7280" font-family="monospace" font-size="10" font-weight="600" letter-spacing="0.8">FIG.04 // CMP-2026-004</text>
-  <text x="606" y="42" text-anchor="end" fill="#6B7280" font-family="sans-serif" font-size="10">記録標準化資材・第3類</text>
+  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第4図】書式見本（A4縦型・50枚綴り）</text>
+  <text x="610" y="38" text-anchor="end" fill="#4B5563" font-family="monospace" font-size="10">図番 CMP-2026-004</text>
 
-  <!-- Pad stack -->
-  <rect x="195" y="66" width="256" height="296" fill="#E5E7EB"/>
-  <rect x="190" y="61" width="256" height="296" fill="#FFFFFF" stroke="#374151" stroke-width="1.2"/>
-  <rect x="190" y="61" width="256" height="22" fill="#1B2A4A"/>
-  <text x="318" y="76" text-anchor="middle" fill="#E5E7EB" font-family="monospace" font-size="9" letter-spacing="1.2">OFFICIAL FORM // A4 50 SHEETS</text>
+  <!-- Pad thickness hint -->
+  <path d="M 446 66 L 454 72 L 454 358 L 198 358 L 192 352" fill="url(#hatch4)" stroke="#6B7280" stroke-width="1"/>
 
-  <!-- Document Title -->
-  <text x="318" y="108" text-anchor="middle" fill="#111827" font-family="serif" font-size="14" font-weight="700">「お気持ち表明」専用 議事録</text>
-  <line x1="208" y1="118" x2="428" y2="118" stroke="#111827" stroke-width="1.2"/>
+  <!-- Main A4 Sheet -->
+  <rect x="192" y="60" width="254" height="292" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+  <!-- Top glue binding -->
+  <rect x="192" y="60" width="254" height="18" fill="#111827"/>
+  <text x="319" y="73" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="8.5" letter-spacing="1.5">天のり製本（50枚綴り・上質紙90kg）</text>
 
-  <!-- Meta row -->
-  <rect x="208" y="126" width="220" height="24" fill="#F9FAFB" stroke="#9CA3AF" stroke-width="0.9"/>
-  <line x1="322" y1="126" x2="322" y2="150" stroke="#9CA3AF" stroke-width="0.9"/>
-  <text x="214" y="142" fill="#374151" font-family="sans-serif" font-size="8.5">会議名：定例（結論なし）</text>
-  <text x="328" y="142" fill="#374151" font-family="sans-serif" font-size="8.5">日時：2026/__/__</text>
+  <!-- Form Header -->
+  <text x="319" y="102" text-anchor="middle" fill="#111827" font-family="serif" font-size="13.5" font-weight="700">「お気持ち表明」専用 議事録</text>
+  <line x1="208" y1="110" x2="430" y2="110" stroke="#111827" stroke-width="1.2"/>
+
+  <!-- Meta table -->
+  <rect x="208" y="118" width="222" height="22" fill="none" stroke="#374151" stroke-width="0.9"/>
+  <line x1="322" y1="118" x2="322" y2="140" stroke="#374151" stroke-width="0.9"/>
+  <text x="214" y="133" fill="#374151" font-family="sans-serif" font-size="8.5">会議名：定例会議</text>
+  <text x="328" y="133" fill="#374151" font-family="sans-serif" font-size="8.5">令和8年 ＿＿月＿＿日</text>
 
   <!-- Checkboxes -->
-  <text x="208" y="168" fill="#1B2A4A" font-family="sans-serif" font-size="9.5" font-weight="700">一、表明されたお気持ち分類（複数選択可）</text>
-  <g font-family="sans-serif" font-size="9" fill="#374151">
-    <rect x="210" y="177" width="10" height="10" fill="#FFFFFF" stroke="#374151" stroke-width="1"/>
-    <path d="M 212 182 L 214.5 184.5 L 218.5 179" fill="none" stroke="#991B1B" stroke-width="1.5"/>
-    <text x="225" y="185.5">なんとなくモヤモヤする</text>
+  <text x="208" y="158" fill="#111827" font-family="serif" font-size="9.5" font-weight="700">一、お気持ち分類（該当欄にレ点）</text>
+  <g font-family="sans-serif" font-size="8.8" fill="#111827">
+    <rect x="210" y="166" width="9" height="9" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <path d="M 212 170.5 L 214 173 L 218 168" fill="none" stroke="#111827" stroke-width="1.3"/>
+    <text x="224" y="174">なんとなくモヤモヤする</text>
 
-    <rect x="332" y="177" width="10" height="10" fill="#FFFFFF" stroke="#374151" stroke-width="1"/>
-    <text x="347" y="185.5">温度感が違う</text>
+    <rect x="332" y="166" width="9" height="9" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <text x="346" y="174">温度感が違う</text>
 
-    <rect x="210" y="195" width="10" height="10" fill="#FFFFFF" stroke="#374151" stroke-width="1"/>
-    <path d="M 212 200 L 214.5 202.5 L 218.5 197" fill="none" stroke="#991B1B" stroke-width="1.5"/>
-    <text x="225" y="203.5">違和感がある（代案なし）</text>
+    <rect x="210" y="182" width="9" height="9" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <text x="224" y="190">違和感がある（代案なし）</text>
 
-    <rect x="332" y="195" width="10" height="10" fill="#FFFFFF" stroke="#374151" stroke-width="1"/>
-    <text x="347" y="203.5">昔は違った</text>
+    <rect x="332" y="182" width="9" height="9" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+    <text x="346" y="190">前例がない</text>
   </g>
 
-  <!-- Text area -->
-  <text x="208" y="226" fill="#1B2A4A" font-family="sans-serif" font-size="9.5" font-weight="700">二、自由記述（お気持ち本文）</text>
-  <rect x="208" y="232" width="220" height="68" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="0.9"/>
-  <line x1="214" y1="250" x2="422" y2="250" stroke="#E5E7EB" stroke-width="0.9"/>
-  <line x1="214" y1="268" x2="422" y2="268" stroke="#E5E7EB" stroke-width="0.9"/>
-  <line x1="214" y1="286" x2="422" y2="286" stroke="#E5E7EB" stroke-width="0.9"/>
+  <!-- Free text box -->
+  <text x="208" y="212" fill="#111827" font-family="serif" font-size="9.5" font-weight="700">二、所感・お気持ち本文</text>
+  <rect x="208" y="218" width="222" height="74" fill="none" stroke="#374151" stroke-width="0.9"/>
+  <line x1="214" y1="236" x2="424" y2="236" stroke="#D1D5DB" stroke-width="0.8"/>
+  <line x1="214" y1="254" x2="424" y2="254" stroke="#D1D5DB" stroke-width="0.8"/>
+  <line x1="214" y1="272" x2="424" y2="272" stroke="#D1D5DB" stroke-width="0.8"/>
 
-  <!-- Tiny Decision Box -->
-  <text x="208" y="318" fill="#6B7280" font-family="sans-serif" font-size="8.5" font-weight="700">三、決定事項・次期対応（極小仕様）</text>
-  <rect x="208" y="324" width="220" height="18" fill="#F9FAFB" stroke="#991B1B" stroke-width="0.9"/>
-  <text x="214" y="336" fill="#7F1D1D" font-family="sans-serif" font-size="8">特になし（次回も継続してモヤモヤを共有予定）</text>
+  <!-- Tiny Decision Row -->
+  <text x="208" y="310" fill="#374151" font-family="serif" font-size="9" font-weight="700">三、決定事項・担当（省スペース仕様）</text>
+  <rect x="208" y="316" width="222" height="18" fill="none" stroke="#111827" stroke-width="1"/>
+  <text x="214" y="328" fill="#6B7280" font-family="sans-serif" font-size="8">特記事項なし（次回継続協議）</text>
 
-  <text x="320" y="388" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="10.5">A4縦型・50枚綴り ／ 公文書保存規格相当 上質紙90kg</text>
+  <!-- Callout to tiny decision box -->
+  <line x1="430" y1="325" x2="480" y2="325" stroke="#374151" stroke-width="0.9"/>
+  <text x="484" y="328" fill="#374151" font-family="sans-serif" font-size="9.5">縦5mm極小設計</text>
+
+  <!-- Left height dimension -->
+  <line x1="164" y1="60" x2="164" y2="352" stroke="#6B7280" stroke-width="0.8"/>
+  <line x1="158" y1="60" x2="188" y2="60" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="158" y1="352" x2="188" y2="352" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <text x="158" y="210" text-anchor="end" fill="#374151" font-family="sans-serif" font-size="9.5">A4縦 297mm</text>
+
+  <line x1="30" y1="370" x2="610" y2="370" stroke="#D1D5DB" stroke-width="0.8"/>
+  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">判型：A4（210×297mm）／ 50枚綴り（昨年度比20枚増量改定）／ 上質紙90kg</text>
 </svg>

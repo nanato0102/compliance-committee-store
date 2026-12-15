@@ -1,46 +1,84 @@
 "use client";
 
-import React from "react";
-import { Search, Shield, ShoppingBag, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { ChevronRight, Search, Shield, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { ProductCategory } from "@/data/products";
 
 interface HeaderProps {
   searchQuery: string;
+  selectedCategory: ProductCategory;
   onSearchChange: (value: string) => void;
   onResetFilters: () => void;
 }
 
 export function Header({
   searchQuery,
+  selectedCategory,
   onSearchChange,
   onResetFilters,
 }: HeaderProps) {
   const { totalItems, openCart } = useCart();
+  const [largeFont, setLargeFont] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("font-size-large", largeFont);
+    return () => {
+      document.documentElement.classList.remove("font-size-large");
+    };
+  }, [largeFont]);
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-300">
-      {/* Top Official Gazette Ribbon */}
+      {/* Top Institutional Utility Strip */}
       <div className="bg-[#1B2A4A] text-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-wide">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-[10px] text-slate-300 border border-slate-500/70 px-1.5 py-0.5">
-              公式通達
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="border border-slate-400/70 px-1.5 py-0.5 text-[10px] text-slate-200 shrink-0">
+              公式ポータル
             </span>
             <span className="truncate text-slate-100">
-              令和8年度 職場環境健全化および会食秩序維持 推奨資材頒布ポータル
+              令和8年度 職場環境健全化および会食秩序維持 推奨資材頒布窓口
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-3 text-slate-300">
+
+          <div className="hidden md:flex items-center gap-3 text-slate-200 shrink-0">
             <span>法令遵守推進室 直轄</span>
             <span className="text-slate-500">｜</span>
-            <span>※当サイトはジョーク・デモサイトです</span>
+            <div className="inline-flex items-center gap-1.5">
+              <span className="text-slate-300">文字サイズ</span>
+              <button
+                type="button"
+                onClick={() => setLargeFont(false)}
+                aria-pressed={!largeFont}
+                className={`px-1.5 py-0.5 border text-[10px] transition-colors cursor-pointer ${
+                  !largeFont
+                    ? "bg-white text-[#1B2A4A] border-white font-bold"
+                    : "border-slate-500 text-slate-300 hover:border-slate-300"
+                }`}
+              >
+                標準
+              </button>
+              <button
+                type="button"
+                onClick={() => setLargeFont(true)}
+                aria-pressed={largeFont}
+                className={`px-1.5 py-0.5 border text-[10px] transition-colors cursor-pointer ${
+                  largeFont
+                    ? "bg-white text-[#1B2A4A] border-white font-bold"
+                    : "border-slate-500 text-slate-300 hover:border-slate-300"
+                }`}
+              >
+                大
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Main White Institutional Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
           {/* Crest & Organization Title */}
           <div className="flex items-center justify-between gap-3">
             <button
@@ -56,7 +94,7 @@ export function Header({
                 <span className="font-document text-lg sm:text-[21px] font-bold tracking-wider text-[#111827] leading-tight block">
                   コンプライアンス委員会販売部
                 </span>
-                <p className="text-[10px] font-medium tracking-[0.18em] text-slate-500 uppercase mt-0.5">
+                <p className="text-[10px] tracking-[0.14em] text-slate-500 mt-0.5">
                   Compliance Committee Sales Division
                 </p>
               </div>
@@ -128,6 +166,48 @@ export function Header({
           </div>
         </div>
       </div>
+
+      {/* Institutional Breadcrumb Bar */}
+      <nav
+        aria-label="パンくずリスト"
+        className="bg-[#F3F4F6] border-t border-slate-200"
+      >
+        <ol className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
+          <li>
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="hover:text-[#1B2A4A] hover:underline cursor-pointer"
+            >
+              ホーム
+            </button>
+          </li>
+          <li aria-hidden="true">
+            <ChevronRight className="w-3 h-3 text-slate-400" />
+          </li>
+          <li>
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className={
+                selectedCategory === "すべて"
+                  ? "font-bold text-[#111827] cursor-pointer"
+                  : "hover:text-[#1B2A4A] hover:underline cursor-pointer"
+              }
+            >
+              指定対策資材一覧
+            </button>
+          </li>
+          {selectedCategory !== "すべて" && (
+            <>
+              <li aria-hidden="true">
+                <ChevronRight className="w-3 h-3 text-slate-400" />
+              </li>
+              <li className="font-bold text-[#111827]">{selectedCategory}</li>
+            </>
+          )}
+        </ol>
+      </nav>
     </header>
   );
 }

@@ -13,6 +13,7 @@ interface InfoModalProps {
 
 export function InfoModal({ type, onClose }: InfoModalProps) {
   useBodyScrollLock(Boolean(type));
+
   useEffect(() => {
     if (!type) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -26,52 +27,52 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
 
   const content = {
     charter: {
-      enTitle: "Compliance Committee Charter",
+      docNo: "規程第1号（令和8年4月改定）",
       title: "コンプライアンス委員会販売部 憲章",
       sections: [
         {
           heading: "第1条（基本理念）",
-          body: "われわれは、職場および飲食の場における『言いたいけれど角が立つ』すべての正当な主張を、厳格かつユーモラスな物理資材へと昇華させることを使命とします。",
+          body: "当委員会販売部は、職場および会食の場において口頭では主張しづらい正当な配慮要請を、明確かつ穏健な物理資材として標準化し、円滑な組織運営を支えることを使命とします。",
         },
         {
-          heading: "第2条（無礼講の否認）",
-          body: "当委員会は、歴史的経緯および数多の証言に基づき、口頭での「今日は無礼講」宣言には原則として免責効力が存在しないものとして各種対策資材を設計します。",
+          heading: "第2条（無礼講の原則否認）",
+          body: "当委員会は、従来の組織慣行に関する調査結果を踏まえ、口頭での「今日は無礼講」という宣言には原則として免責効力が伴わないものとして、各種会食対策資材の仕様を定めます。",
         },
         {
-          heading: "第3条（定時退社の尊厳）",
-          body: "17時55分以降の『ちょっと今いい？』および『今日中じゃなくていいけど明日の朝イチまで』という表現は、労務上の重大リスクとして重点監視対象に指定します。",
+          heading: "第3条（所定労働時間の尊重）",
+          body: "終業時刻直前（17時55分以降）に発せられる突発的な業務依頼および「今少しだけ良いか」という口頭確認については、労務管理上の重点確認事項として位置づけます。",
         },
       ],
     },
     privacy: {
-      enTitle: "Privacy & Security Policy",
-      title: "プライバシーポリシー（デモサイト規定）",
+      docNo: "情報管理規程（デモサイト適用版）",
+      title: "プライバシーポリシー",
       sections: [
         {
           heading: "1. 個人情報の非取得",
-          body: "当サイトはフロントエンド完結のジョーク・デモサイトです。氏名・住所・クレジットカード情報等の個人情報をサーバーへ送信・保存する機能は一切実装しておりません。",
+          body: "当サイトはフロントエンドのみで動作するジョーク・デモサイトです。氏名・住所・決済情報等の個人情報を外部サーバーへ送信・保存する機能は実装しておりません。",
         },
         {
-          heading: "2. ブラウザ内データ保存（LocalStorage）",
-          body: "承認済みカートの状態保持のみを目的として、お客様のブラウザのLocalStorageを利用しております。ブラウザデータ削除またはカート内の「すべて取り下げる」より随時消去可能です。",
+          heading: "2. ブラウザ内保存（LocalStorage）の利用",
+          body: "承認済みカートの品目および数量を保持する目的でのみ、ご利用ブラウザの LocalStorage を使用しています。カート内の「すべて取り下げる」またはブラウザ履歴消去よりいつでも削除できます。",
         },
         {
-          heading: "3. 社内監視について",
-          body: "勤務時間中に当サイトを閲覧した事実が所属企業の人事部・法務部へ自動通報される仕組みはありませんのでご安心ください。",
+          heading: "3. 閲覧履歴の取り扱い",
+          body: "当サイトの閲覧履歴やカート追加内容が、所属企業の人事部・法務部等へ自動送信されることはありません。",
         },
       ],
     },
     whistleblower: {
-      enTitle: "Internal Whistleblowing Hotline (Dummy)",
+      docNo: "相談窓口案内（ダミーリンク）",
       title: "内部通報窓口（ダミーリンク）",
       sections: [
         {
-          heading: "【重要】こちらはダミー窓口です",
-          body: "本リンクは世界観演出のためのダミーであり、実際の通報受付・相談対応は行っておりません。実在の職場トラブル・ハラスメント被害については、勤務先の正式な相談窓口や公的機関（総合労働相談コーナー等）へご相談ください。",
+          heading: "ご案内（実在の通報窓口ではありません）",
+          body: "こちらはデモサイトの構成要素として設置されたダミー窓口であり、実際の通報受付・相談対応は行っておりません。実在の職場トラブル・ハラスメント等については、勤務先の正規相談窓口や公的機関（総合労働相談コーナー等）へご相談ください。",
         },
         {
-          heading: "よくある架空の通報事例（参考）",
-          body: "・「30分の予定だった定例会議が、結論ゼロのまま90分続いた」／・「全員に返信で『承知しました』が42通届いた」／・「『俺の若い頃は』が3周目に突入した」",
+          heading: "参考：想定している職場の典型事案",
+          body: "「30分予定の定例会議が結論のないまま90分に延長された」「確認不要な関係者まで全員に返信が連続した」「口頭での仕様変更が後日『言っていない』扱いになった」など。",
         },
       ],
     },
@@ -90,9 +91,7 @@ export function InfoModal({ type, onClose }: InfoModalProps) {
       >
         <div className="bg-white px-6 py-4 border-b border-slate-300 flex items-center justify-between">
           <div>
-            <p className="font-mono text-[10px] tracking-[0.16em] text-slate-500 uppercase">
-              {content.enTitle}
-            </p>
+            <p className="text-[11px] text-slate-500">{content.docNo}</p>
             <h2 className="font-document text-base font-bold text-[#111827]">
               {content.title}
             </h2>

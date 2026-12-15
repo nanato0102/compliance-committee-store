@@ -63,8 +63,8 @@ export function ProductDetailModal({
           <div className="flex items-center gap-3">
             <FileText className="w-5 h-5 text-[#1B2A4A] shrink-0" />
             <div>
-              <p className="font-mono text-[10px] tracking-[0.16em] text-slate-500 uppercase">
-                Official Equipment Specification // {product.code}
+              <p className="text-[11px] text-slate-500">
+                コンプライアンス委員会販売部 ／ 管理番号：{product.code}
               </p>
               <h2 className="font-document text-sm sm:text-base font-bold text-[#111827]">
                 指定対策資材 仕様書
@@ -86,7 +86,7 @@ export function ProductDetailModal({
           {/* Top Overview Grid */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             <div className="md:col-span-5">
-              <div className="border border-slate-300 bg-[#FAFAF8] overflow-hidden">
+              <div className="border border-slate-300 bg-white overflow-hidden">
                 <img
                   src={product.image}
                   alt={product.name}
@@ -129,8 +129,10 @@ export function ProductDetailModal({
                   {product.name}
                 </h3>
 
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="text-xs text-slate-500">委員会推奨度：</span>
+                <div className="flex items-center gap-2 mb-4 text-xs">
+                  <span className="text-slate-600 font-medium">
+                    推奨等級：{product.recommendationGrade}
+                  </span>
                   <div className="flex items-center gap-0.5">
                     {Array.from({ length: 5 }).map((_, idx) => (
                       <Star
@@ -143,17 +145,29 @@ export function ProductDetailModal({
                       />
                     ))}
                   </div>
-                  <span className="text-xs font-bold text-[#111827] tabular-nums">
-                    {product.rating}.0 / 5.0
-                  </span>
                 </div>
 
-                <p className="text-sm text-slate-700 leading-[1.8] bg-[#FAFAF8] border border-slate-200 p-4">
+                <p className="text-sm text-slate-700 leading-[1.8] bg-[#FAFAF8] border border-slate-200 p-3.5 mb-3">
                   {product.summary}
                 </p>
+
+                <dl className="grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+                  <div className="bg-[#F7F7F5] border border-slate-200 px-3 py-1.5">
+                    <dt className="text-slate-500">発注単位</dt>
+                    <dd className="font-medium text-[#111827]">
+                      {product.unit}
+                    </dd>
+                  </div>
+                  <div className="bg-[#F7F7F5] border border-slate-200 px-3 py-1.5">
+                    <dt className="text-slate-500">納品目安</dt>
+                    <dd className="font-medium text-[#111827]">
+                      {product.deliveryLeadTime}
+                    </dd>
+                  </div>
+                </dl>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-200 flex items-baseline justify-between">
+              <div className="mt-4 pt-4 border-t border-slate-200 flex items-baseline justify-between">
                 <span className="text-xs text-slate-500">
                   標準頒布価格（消費税10%込）
                 </span>
@@ -166,7 +180,6 @@ export function ProductDetailModal({
 
           {/* Official Document Sections */}
           <div className="space-y-6 border-t border-slate-300 pt-6">
-            {/* 【目的】 */}
             <section>
               <h4 className="font-document text-sm font-bold text-[#1B2A4A] border-b border-slate-300 pb-1.5 mb-2.5">
                 【目的】
@@ -176,7 +189,6 @@ export function ProductDetailModal({
               </p>
             </section>
 
-            {/* 【期待される効果】 */}
             <section>
               <h4 className="font-document text-sm font-bold text-[#1B2A4A] border-b border-slate-300 pb-1.5 mb-2.5">
                 【期待される効果】
@@ -196,7 +208,6 @@ export function ProductDetailModal({
               </ul>
             </section>
 
-            {/* 【使用上の注意】 */}
             <section>
               <h4 className="font-document text-sm font-bold text-[#991B1B] border-b border-[#991B1B]/30 pb-1.5 mb-2.5">
                 【使用上の注意】
@@ -214,7 +225,6 @@ export function ProductDetailModal({
               </div>
             </section>
 
-            {/* 【仕様・規格】 */}
             <section>
               <h4 className="font-document text-sm font-bold text-[#1B2A4A] border-b border-slate-300 pb-1.5 mb-2.5">
                 【仕様・規格】
@@ -232,6 +242,14 @@ export function ProductDetailModal({
                         </td>
                       </tr>
                     ))}
+                    <tr>
+                      <th className="w-1/3 bg-[#F7F7F5] px-4 py-2.5 text-xs font-bold text-slate-700 border-r border-slate-200">
+                        推奨経費科目
+                      </th>
+                      <td className="px-4 py-2.5 text-xs sm:text-sm text-slate-800">
+                        {product.budgetCategory}
+                      </td>
+                    </tr>
                   </tbody>
                 </table>
               </div>

@@ -17,6 +17,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html.font-size-large {
+  font-size: 112.5%;
+}
+
 body {
   background-color: #F7F7F5;
   color: #111827;
@@ -31,20 +35,20 @@ body {
 @keyframes stampPop {
   0% {
     opacity: 0;
-    transform: scale(1.8) rotate(-14deg);
+    transform: scale(1.65) rotate(-12deg);
   }
   75% {
     opacity: 1;
-    transform: scale(0.96) rotate(-7deg);
+    transform: scale(0.96) rotate(-5deg);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(-8deg);
+    transform: scale(1) rotate(-6deg);
   }
 }
 
 .animate-stamp {
-  animation: stampPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: stampPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes slideInRight {
@@ -71,4 +75,31 @@ body {
 
 .animate-fade-in {
   animation: fadeIn 0.18s ease-out forwards;
+}
+
+/* Official Certificate Print Stylesheet */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-approval-sheet,
+  #printable-approval-sheet * {
+    visibility: visible !important;
+  }
+  #printable-approval-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }

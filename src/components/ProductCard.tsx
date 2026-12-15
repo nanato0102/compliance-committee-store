@@ -35,10 +35,10 @@ export function ProductCard({
 
   return (
     <article className="group bg-white border border-slate-300 hover:border-[#1B2A4A] transition-colors flex flex-col">
-      {/* Top Specification Plate Visual */}
+      {/* Top Technical Drawing Plate */}
       <div
         onClick={() => onSelectProduct(product)}
-        className="relative aspect-[16/10] bg-[#FAFAF8] border-b border-slate-200 overflow-hidden cursor-pointer"
+        className="relative aspect-[16/10] bg-white border-b border-slate-200 overflow-hidden cursor-pointer"
       >
         <img
           src={product.image}
@@ -48,11 +48,11 @@ export function ProductCard({
       </div>
 
       {/* Card Body */}
-      <div className="p-5 flex-1 flex flex-col">
-        {/* Top Metadata Line: Management Code & Stock */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200 text-[11px]">
+      <div className="p-4 sm:p-5 flex-1 flex flex-col">
+        {/* Management Code & Stock */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-200 text-[11px]">
           <span className="font-mono font-semibold text-slate-600">
-            {product.code}
+            管理番号：{product.code}
           </span>
           <span className={`font-medium ${stockColor}`}>
             <span className="mr-1 text-[9px]">{stockSymbol}</span>
@@ -60,7 +60,7 @@ export function ProductCard({
           </span>
         </div>
 
-        {/* Category & Optional Official Designation */}
+        {/* Category & Optional Designation */}
         <div className="flex flex-wrap items-center gap-1.5 mb-2">
           <span className="px-2 py-0.5 bg-[#F3F4F6] border border-slate-300 text-slate-700 text-[10px] font-medium">
             {product.category}
@@ -73,22 +73,22 @@ export function ProductCard({
         </div>
 
         {/* Title */}
-        <h3 className="font-document text-[15px] font-bold text-[#111827] leading-[1.45] min-h-[2.8rem] mb-2.5 group-hover:text-[#1B2A4A] transition-colors">
+        <h3 className="font-document text-[15px] font-bold text-[#111827] leading-[1.45] min-h-[2.8rem] mb-2 group-hover:text-[#1B2A4A] transition-colors">
           <button
             type="button"
             onClick={() => onSelectProduct(product)}
             className="text-left focus:outline-none cursor-pointer"
           >
             {baseTitle}
-            {suffixTitle && (
-              <span className="inline-block">{suffixTitle}</span>
-            )}
+            {suffixTitle && <span className="inline-block">{suffixTitle}</span>}
           </button>
         </h3>
 
-        {/* Recommendation Rating */}
-        <div className="flex items-center gap-1.5 mb-3">
-          <span className="text-[11px] text-slate-500">推奨度</span>
+        {/* Official Recommendation Grade + 5-star */}
+        <div className="flex items-center gap-2 mb-3 text-[11px]">
+          <span className="text-slate-600 font-medium">
+            {product.recommendationGrade}
+          </span>
           <div
             className="flex items-center gap-0.5"
             aria-label={`推奨度 ${product.rating} / 5`}
@@ -104,9 +104,6 @@ export function ProductCard({
               />
             ))}
           </div>
-          <span className="text-xs font-medium text-slate-700 tabular-nums">
-            {product.rating}.0
-          </span>
         </div>
 
         {/* Summary */}
@@ -114,19 +111,30 @@ export function ProductCard({
           {product.summary}
         </p>
 
-        {/* Compliance Clause & Price */}
-        <div className="border-t border-slate-200 pt-3 mb-4">
-          <p className="text-[11px] text-slate-500 mb-2">
-            準拠：{product.complianceClause}
-          </p>
-          <div className="flex items-baseline justify-between">
-            <span className="text-[11px] text-slate-500">
-              標準頒布価格（税込）
-            </span>
-            <span className="text-lg font-bold text-[#111827] tabular-nums">
-              {formatYen(product.price)}
-            </span>
+        {/* Bureaucratic Procurement Metadata */}
+        <dl className="border-t border-slate-200 pt-2.5 mb-3 space-y-1 text-[11px] text-slate-600">
+          <div className="flex justify-between gap-2">
+            <dt className="text-slate-500">発注単位</dt>
+            <dd className="text-right font-medium text-slate-700">
+              {product.unit}
+            </dd>
           </div>
+          <div className="flex justify-between gap-2">
+            <dt className="text-slate-500">納品目安</dt>
+            <dd className="text-right text-slate-700">
+              {product.deliveryLeadTime}
+            </dd>
+          </div>
+        </dl>
+
+        {/* Price */}
+        <div className="border-t border-slate-200 pt-2.5 mb-3.5 flex items-baseline justify-between">
+          <span className="text-[11px] text-slate-500">
+            標準頒布価格（税込）
+          </span>
+          <span className="text-lg font-bold text-[#111827] tabular-nums">
+            {formatYen(product.price)}
+          </span>
         </div>
 
         {/* Actions */}

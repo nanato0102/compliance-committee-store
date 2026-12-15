@@ -4,14 +4,21 @@ import React, { useMemo, useState } from "react";
 import {
   ArrowUpDown,
   CheckCircle2,
+  FileText,
+  LayoutGrid,
+  List,
   RotateCcw,
   SearchX,
+  ShoppingCart,
+  Star,
 } from "lucide-react";
 import {
   CATEGORIES,
+  OfficialNotice,
   PRODUCTS,
   Product,
   ProductCategory,
+  formatYen,
 } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { Header } from "./Header";
@@ -22,15 +29,21 @@ import { CartDrawer } from "./CartDrawer";
 import { ApprovalModal } from "./ApprovalModal";
 import { Footer } from "./Footer";
 import { InfoModal, InfoModalType } from "./InfoModal";
+import { NoticeModal } from "./NoticeModal";
 
 type SortOption = "code" | "rating" | "price-asc" | "price-desc";
+type ViewMode = "catalog" | "ledger";
 
 export function StorefrontClient() {
   const [selectedCategory, setSelectedCategory] =
     useState<ProductCategory>("すべて");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("code");
+  const [viewMode, setViewMode] = useState<ViewMode>("catalog");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedNotice, setSelectedNotice] = useState<OfficialNotice | null>(
+    null
+  );
   const [infoModal, setInfoModal] = useState<InfoModalType>(null);
 
   const { addItem, toastMessage, openCart } = useCart();
@@ -52,6 +65,7 @@ export function StorefrontClient() {
         product.summary,
         product.purpose,
         product.complianceClause,
+        product.budgetCategory,
       ]
         .join(" ")
         .toLowerCase();
@@ -92,188 +106,369 @@ export function StorefrontClient() {
     <div className="min-h-screen flex flex-col bg-[#F7F7F5]">
       <Header
         searchQuery={searchQuery}
+        selectedCategory={selectedCategory}
         onSearchChange={setSearchQuery}
         onResetFilters={handleResetFilters}
       />
 
       <HeroBanner
         onOpenCharter={() => setInfoModal("charter")}
+        onSelectNotice={(notice) => setSelectedNotice(notice)}
         productCount={PRODUCTS.length}
       />
 
-      {/* Main Catalog Section */}
+      {/* Main 2-Column Institutional Procurement Portal Body */}
       <main
         id="catalog"
-        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12"
+        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-11"
       >
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-400 pb-4 mb-6">
-          <div>
-            <p className="font-mono text-[11px] tracking-[0.16em] text-slate-500 uppercase mb-1">
-              Approved Equipment Registry
-            </p>
-            <h2 className="font-document text-xl sm:text-2xl font-bold text-[#111827]">
-              指定対策資材一覧
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs text-slate-600 bg-white border border-slate-300 px-3 py-1.5">
-              該当資材：
-              <strong className="text-[#111827] font-bold mx-0.5 tabular-nums">
-                {filteredProducts.length}
-              </strong>
-              件
-            </span>
-
-            <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-white border border-slate-300 px-2.5 py-1.5">
-              <ArrowUpDown className="w-3.5 h-3.5 text-slate-500" />
-              <span className="sr-only">並び替え</span>
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="bg-transparent text-xs font-medium text-[#111827] focus:outline-none cursor-pointer"
-                aria-label="並び替え"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          {/* Left Institutional Navigation Sidebar */}
+          <aside className="lg:col-span-3 space-y-5">
+            {/* Category Filter Navigation */}
+            <div className="bg-white border border-slate-300">
+              <div className="px-4 py-2.5 bg-[#1B2A4A] text-white">
+                <h2 className="font-document text-xs font-bold tracking-wider">
+                  区分カテゴリー
+                </h2>
+              </div>
+              <nav
+                role="tablist"
+                aria-label="商品カテゴリーフィルター"
+                className="divide-y divide-slate-200"
               >
-                <option value="code">管理番号順</option>
-                <option value="rating">委員会推奨度順</option>
-                <option value="price-asc">価格が安い順</option>
-                <option value="price-desc">価格が高い順</option>
-              </select>
-            </label>
-          </div>
-        </div>
+                {CATEGORIES.map((category) => {
+                  const isActive = selectedCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setSelectedCategory(category)}
+                      className={`w-full px-4 py-2.5 text-left text-xs sm:text-[13px] flex items-center justify-between transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-[#F1F3F7] text-[#1B2A4A] font-bold border-l-[3px] border-l-[#1B2A4A]"
+                          : "bg-white text-slate-700 hover:bg-[#FAFAF8] hover:text-[#1B2A4A]"
+                      }`}
+                    >
+                      <span>{category}</span>
+                      <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                        {categoryCounts[category]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
 
-        {/* Restrained Category Filter Bar */}
-        <div className="mb-8">
-          <div
-            className="flex flex-wrap gap-2"
-            role="tablist"
-            aria-label="商品カテゴリーフィルター"
-          >
-            {CATEGORIES.map((category) => {
-              const isActive = selectedCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium border rounded-xs transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-[#1B2A4A] text-white border-[#1B2A4A]"
-                      : "bg-white text-slate-700 border-slate-300 hover:border-[#1B2A4A] hover:text-[#1B2A4A]"
-                  }`}
+            {/* Bureaucratic Procurement Procedure Guide */}
+            <div className="hidden lg:block bg-white border border-slate-300">
+              <div className="px-4 py-2.5 bg-[#F1F2F4] border-b border-slate-300">
+                <h2 className="font-document text-xs font-bold text-[#1B2A4A] tracking-wider">
+                  購買申請の手順
+                </h2>
+              </div>
+              <ol className="p-4 space-y-3 text-xs text-slate-600 leading-relaxed">
+                <li className="flex gap-2">
+                  <span className="font-mono font-bold text-[#1B2A4A] shrink-0">
+                    1.
+                  </span>
+                  <span>
+                    一覧または仕様書より必要な対策資材を選定し、承認済みカートへ追加します。
+                  </span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="font-mono font-bold text-[#1B2A4A] shrink-0">
+                    2.
+                  </span>
+                  <span>
+                    カート内で申請部署・使用場面・計上予定科目を選択のうえ申請を実行します。
+                  </span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="font-mono font-bold text-[#1B2A4A] shrink-0">
+                    3.
+                  </span>
+                  <span>
+                    審査完了後、回覧押印済みの決裁完了通知書が発行されます（印刷対応）。
+                  </span>
+                </li>
+              </ol>
+            </div>
+
+            {/* Related Regulations & Desk Links */}
+            <div className="hidden lg:block bg-white border border-slate-300">
+              <div className="px-4 py-2.5 bg-[#F1F2F4] border-b border-slate-300">
+                <h2 className="font-document text-xs font-bold text-[#1B2A4A] tracking-wider">
+                  関連規程・窓口
+                </h2>
+              </div>
+              <ul className="divide-y divide-slate-200 text-xs">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setInfoModal("charter")}
+                    className="w-full text-left px-4 py-2.5 text-slate-700 hover:bg-[#FAFAF8] hover:text-[#1B2A4A] cursor-pointer"
+                  >
+                    コンプライアンス憲章
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setInfoModal("privacy")}
+                    className="w-full text-left px-4 py-2.5 text-slate-700 hover:bg-[#FAFAF8] hover:text-[#1B2A4A] cursor-pointer"
+                  >
+                    プライバシーポリシー
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setInfoModal("whistleblower")}
+                    className="w-full text-left px-4 py-2.5 text-slate-700 hover:bg-[#FAFAF8] hover:text-[#1B2A4A] cursor-pointer"
+                  >
+                    内部通報窓口（ダミーリンク）
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+          {/* Right Main Equipment Registry Area */}
+          <div className="lg:col-span-9 min-w-0">
+            {/* Registry Toolbar */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-400 pb-3.5 mb-5">
+              <div>
+                <h2 className="font-document text-xl font-bold text-[#111827]">
+                  指定対策資材一覧
+                  {selectedCategory !== "すべて" && (
+                    <span className="text-sm font-normal text-slate-600 ml-2">
+                      （{selectedCategory}）
+                    </span>
+                  )}
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  該当品目：{filteredProducts.length}件（価格はすべて消費税10%込）
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                {/* Catalog vs Ledger View Toggle */}
+                <div
+                  className="inline-flex border border-slate-300 bg-white"
+                  role="group"
+                  aria-label="表示形式の切り替え"
                 >
-                  <span>{category}</span>
-                  <span
-                    className={`text-[11px] font-mono tabular-nums ${
-                      isActive ? "text-slate-300" : "text-slate-400"
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("catalog")}
+                    aria-pressed={viewMode === "catalog"}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                      viewMode === "catalog"
+                        ? "bg-[#1B2A4A] text-white"
+                        : "text-slate-600 hover:bg-slate-50"
                     }`}
                   >
-                    ({categoryCounts[category]})
-                  </span>
+                    <LayoutGrid className="w-3.5 h-3.5" />
+                    <span>カタログ表示</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("ledger")}
+                    aria-pressed={viewMode === "ledger"}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border-l border-slate-300 transition-colors cursor-pointer ${
+                      viewMode === "ledger"
+                        ? "bg-[#1B2A4A] text-white"
+                        : "text-slate-600 hover:bg-slate-50"
+                    }`}
+                  >
+                    <List className="w-3.5 h-3.5" />
+                    <span>台帳一覧表示</span>
+                  </button>
+                </div>
+
+                {/* Sort Select */}
+                <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-white border border-slate-300 px-2.5 py-1.5">
+                  <ArrowUpDown className="w-3.5 h-3.5 text-slate-500" />
+                  <span className="sr-only">並び替え</span>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as SortOption)}
+                    className="bg-transparent text-xs font-medium text-[#111827] focus:outline-none cursor-pointer"
+                    aria-label="並び替え"
+                  >
+                    <option value="code">管理番号順</option>
+                    <option value="rating">推奨等級順</option>
+                    <option value="price-asc">単価が低い順</option>
+                    <option value="price-desc">単価が高い順</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            {/* Active Search Notice */}
+            {searchQuery.trim() && (
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-300 border-l-[3px] border-l-[#1B2A4A] px-4 py-2.5 text-xs text-slate-700">
+                <span>
+                  キーワード「
+                  <strong className="text-[#111827]">{searchQuery}</strong>
+                  」の照合結果を表示中（{filteredProducts.length}件）
+                </span>
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="inline-flex items-center gap-1 text-[#1B2A4A] font-bold hover:underline cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  条件をリセット
                 </button>
-              );
-            })}
+              </div>
+            )}
+
+            {/* Empty State OR Catalog Grid OR Bureaucratic Ledger Table */}
+            {filteredProducts.length === 0 ? (
+              <div className="bg-white border border-slate-300 p-12 text-center">
+                <SearchX className="w-9 h-9 text-slate-400 mx-auto mb-3" />
+                <h3 className="font-document text-base font-bold text-[#111827] mb-1">
+                  該当する対策資材は見つかりませんでした
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 mb-5">
+                  検索キーワードを変更するか、カテゴリー選択を「すべて」に戻して再度ご照会ください。
+                </p>
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1B2A4A] hover:bg-[#263B66] text-white text-xs font-medium rounded-xs transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  すべての資材を表示する
+                </button>
+              </div>
+            ) : viewMode === "catalog" ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {filteredProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onSelectProduct={setSelectedProduct}
+                    onAddToCart={(item) => addItem(item, 1)}
+                  />
+                ))}
+              </div>
+            ) : (
+              /* Bureaucratic Procurement Ledger Table View */
+              <div className="bg-white border border-slate-300 overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead className="bg-[#F1F2F4] text-slate-700 border-b border-slate-300">
+                    <tr>
+                      <th className="px-3.5 py-2.5 font-bold whitespace-nowrap">
+                        管理番号／品目
+                      </th>
+                      <th className="px-3 py-2.5 font-bold whitespace-nowrap">
+                        区分・推奨等級
+                      </th>
+                      <th className="px-3 py-2.5 font-bold whitespace-nowrap">
+                        発注単位／納品目安
+                      </th>
+                      <th className="px-3 py-2.5 font-bold whitespace-nowrap">
+                        在庫状況
+                      </th>
+                      <th className="px-3 py-2.5 font-bold text-right whitespace-nowrap">
+                        単価（税込）
+                      </th>
+                      <th className="px-3.5 py-2.5 font-bold text-center whitespace-nowrap">
+                        手続き
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {filteredProducts.map((product) => (
+                      <tr
+                        key={product.id}
+                        className="hover:bg-[#FAFAF8] transition-colors"
+                      >
+                        <td className="px-3.5 py-3 min-w-[240px]">
+                          <span className="font-mono text-[10px] text-slate-500 block">
+                            {product.code}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProduct(product)}
+                            className="font-document font-bold text-[#111827] hover:text-[#1B2A4A] hover:underline text-left cursor-pointer"
+                          >
+                            {product.name}
+                          </button>
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <span className="inline-block px-1.5 py-0.5 bg-[#F3F4F6] border border-slate-300 text-[10px] text-slate-700 mb-1">
+                            {product.category}
+                          </span>
+                          <div className="flex items-center gap-1 text-[11px] text-slate-600">
+                            <span>{product.recommendationGrade}</span>
+                            <span className="inline-flex items-center">
+                              {Array.from({ length: product.rating }).map(
+                                (_, idx) => (
+                                  <Star
+                                    key={idx}
+                                    className="w-3 h-3 fill-[#7C6233] text-[#7C6233]"
+                                  />
+                                )
+                              )}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap text-slate-700">
+                          <div>{product.unit}</div>
+                          <div className="text-[11px] text-slate-500">
+                            {product.deliveryLeadTime}
+                          </div>
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <span
+                            className={`font-medium ${
+                              product.stockType === "available"
+                                ? "text-emerald-800"
+                                : product.stockType === "low"
+                                  ? "text-[#7C6233]"
+                                  : "text-[#991B1B]"
+                            }`}
+                          >
+                            {product.stockStatus}
+                          </span>
+                        </td>
+                        <td className="px-3 py-3 text-right font-bold text-[#111827] whitespace-nowrap tabular-nums">
+                          {formatYen(product.price)}
+                        </td>
+                        <td className="px-3.5 py-3 whitespace-nowrap">
+                          <div className="flex items-center justify-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedProduct(product)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-slate-300 bg-white hover:border-[#1B2A4A] text-slate-700 text-[11px] rounded-xs cursor-pointer"
+                            >
+                              <FileText className="w-3 h-3" />
+                              <span>仕様書</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => addItem(product, 1)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#1B2A4A] hover:bg-[#263B66] text-white text-[11px] rounded-xs cursor-pointer"
+                            >
+                              <ShoppingCart className="w-3 h-3" />
+                              <span>追加</span>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </div>
-
-        {/* Active Search Notice */}
-        {searchQuery.trim() && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-300 border-l-[3px] border-l-[#1B2A4A] px-4 py-2.5 text-xs text-slate-700">
-            <span>
-              キーワード「
-              <strong className="text-[#111827]">{searchQuery}</strong>
-              」の照合結果を表示中（{filteredProducts.length}件）
-            </span>
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="inline-flex items-center gap-1 text-[#1B2A4A] font-bold hover:underline cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              条件をリセット
-            </button>
-          </div>
-        )}
-
-        {/* Product Grid or Empty State */}
-        {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onSelectProduct={setSelectedProduct}
-                onAddToCart={(item) => addItem(item, 1)}
-              />
-            ))}
-
-            {/* 9th Institutional Notice Card on Desktop 3-col view for balanced 3x3 grid */}
-            {selectedCategory === "すべて" &&
-              !searchQuery.trim() &&
-              filteredProducts.length % 3 === 2 && (
-                <aside className="hidden lg:flex flex-col justify-between bg-[#FAFAF8] border border-dashed border-slate-400 p-6">
-                  <div>
-                    <div className="flex items-center justify-between pb-2.5 mb-4 border-b border-slate-300 text-[11px]">
-                      <span className="font-mono font-semibold text-slate-500">
-                        NOTICE // CMP-REQ
-                      </span>
-                      <span className="text-slate-500">随時受付（架空）</span>
-                    </div>
-                    <span className="inline-block px-2 py-0.5 bg-white border border-slate-300 text-slate-600 text-[10px] font-medium mb-3">
-                      委員会からのご案内
-                    </span>
-                    <h3 className="font-document text-base font-bold text-[#1B2A4A] leading-relaxed mb-3">
-                      新規対策資材の企画立案・
-                      <br />
-                      未登録事案のご報告について
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-[1.85]">
-                      現行カタログに掲載されていない職場・会食上の新たなリスク事案（「了解しました」のスタンプ圧力、金曜17:58の定例招待等）が確認された場合は、公式窓口よりご参照ください。
-                    </p>
-                  </div>
-
-                  <div className="pt-5 mt-6 border-t border-slate-200 space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => setInfoModal("whistleblower")}
-                      className="w-full py-2 px-3 bg-white hover:border-[#1B2A4A] hover:text-[#1B2A4A] border border-slate-300 text-slate-700 text-xs font-medium rounded-xs transition-colors cursor-pointer"
-                    >
-                      内部通報窓口（ダミー）を確認
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setInfoModal("charter")}
-                      className="w-full py-2 px-3 bg-transparent hover:bg-slate-200/60 text-slate-600 text-xs font-medium rounded-xs transition-colors cursor-pointer"
-                    >
-                      コンプライアンス憲章を閲覧
-                    </button>
-                  </div>
-                </aside>
-              )}
-          </div>
-        ) : (
-          <div className="bg-white border border-slate-300 p-12 text-center">
-            <SearchX className="w-9 h-9 text-slate-400 mx-auto mb-3" />
-            <h3 className="font-document text-base font-bold text-[#111827] mb-1">
-              該当する対策資材は見つかりませんでした
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-500 mb-5">
-              検索キーワードを変更するか、カテゴリー選択を「すべて」に戻して再度ご照会ください。
-            </p>
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1B2A4A] hover:bg-[#263B66] text-white text-xs font-medium rounded-xs transition-colors cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              すべての資材を表示する
-            </button>
-          </div>
-        )}
       </main>
 
       <Footer onOpenInfo={(type) => setInfoModal(type)} />
@@ -283,6 +478,12 @@ export function StorefrontClient() {
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
         onAddToCart={(product, qty) => addItem(product, qty)}
+      />
+
+      <NoticeModal
+        notice={selectedNotice}
+        onClose={() => setSelectedNotice(null)}
+        onOpenProduct={(product) => setSelectedProduct(product)}
       />
 
       <CartDrawer />
