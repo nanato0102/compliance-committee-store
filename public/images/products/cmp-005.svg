@@ -1,78 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
   <defs>
-    <pattern id="hatch5b" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <pattern id="hatch5c" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="6" stroke="#9CA3AF" stroke-width="0.8"/>
     </pattern>
   </defs>
   <rect width="640" height="420" fill="#FFFFFF"/>
   <rect x="16" y="16" width="608" height="388" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
 
-  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第5図】公式お詫びのし紙 展開図および表書き3種見本（10枚入）</text>
+  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第5図】厳正裁定ルーレットコースター 平面図および使用方法（20枚組）</text>
   <text x="610" y="38" text-anchor="end" fill="#4B5563" font-family="monospace" font-size="10">図番 CMP-2026-005</text>
 
-  <!-- Main Noshi Sheet Diagram -->
-  <g transform="translate(64, 82)">
-    <!-- Width dimension -->
-    <line x1="0" y1="-16" x2="340" y2="-16" stroke="#6B7280" stroke-width="0.8"/>
-    <path d="M 0 -16 L 8 -19 L 8 -13 Z M 340 -16 L 332 -19 L 332 -13 Z" fill="#6B7280"/>
-    <rect x="122" y="-25" width="96" height="16" fill="#FFFFFF"/>
-    <text x="170" y="-13" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9.5">A4横 幅 297 mm</text>
+  <!-- Left: Circular Coaster Roulette (Center at 220, 212, R=126) -->
+  <g transform="translate(220, 212)">
+    <!-- Diameter dimension top -->
+    <line x1="-126" y1="-144" x2="126" y2="-144" stroke="#6B7280" stroke-width="0.8"/>
+    <line x1="-126" y1="-150" x2="-126" y2="-4" stroke="#6B7280" stroke-width="0.6" stroke-dasharray="2 2"/>
+    <line x1="126" y1="-150" x2="126" y2="-4" stroke="#6B7280" stroke-width="0.6" stroke-dasharray="2 2"/>
+    <path d="M -126 -144 L -118 -147 L -118 -141 Z M 126 -144 L 118 -147 L 118 -141 Z" fill="#6B7280"/>
+    <rect x="-42" y="-153" width="84" height="16" fill="#FFFFFF"/>
+    <text x="0" y="-141" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10">直径 φ90 mm</text>
 
-    <rect width="340" height="240" fill="#FFFFFF" stroke="#111827" stroke-width="1.7"/>
+    <!-- Outer & inner circle -->
+    <circle cx="0" cy="0" r="126" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="118" fill="none" stroke="#374151" stroke-width="0.8"/>
 
-    <!-- Vertical fold guide lines for wrapping snack box -->
-    <line x1="58" y1="0" x2="58" y2="240" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="4 4"/>
-    <line x1="282" y1="0" x2="282" y2="240" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="4 4"/>
+    <!-- 6 Pie Dividing Lines (0, 60, 120, 180, 240, 300 deg) -->
+    <line x1="-118" y1="0" x2="118" y2="0" stroke="#374151" stroke-width="0.9"/>
+    <line x1="-59" y1="-102.2" x2="59" y2="102.2" stroke="#374151" stroke-width="0.9"/>
+    <line x1="59" y1="-102.2" x2="-59" y2="102.2" stroke="#374151" stroke-width="0.9"/>
 
-    <!-- Mizuhiki horizontal lines -->
-    <line x1="0" y1="116" x2="340" y2="116" stroke="#111827" stroke-width="1.4"/>
-    <line x1="0" y1="120" x2="340" y2="120" stroke="#111827" stroke-width="0.8"/>
-    <line x1="0" y1="124" x2="340" y2="124" stroke="#991B1B" stroke-width="1.2"/>
+    <!-- 6 Wedge Labels -->
+    <text x="0" y="-76" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">一番年上</text>
+    <text x="0" y="-61" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8.5">（威厳発揮）</text>
 
-    <!-- Minimalist center knot -->
-    <circle cx="170" cy="120" r="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>
-    <path d="M 162 120 Q 170 112 178 120 Q 170 128 162 120 Z" fill="none" stroke="#991B1B" stroke-width="1.2"/>
+    <text x="68" y="-34" text-anchor="middle" fill="#111827" font-family="serif" font-size="10.5" font-weight="700">今月一番</text>
+    <text x="68" y="-19" text-anchor="middle" fill="#111827" font-family="serif" font-size="10.5" font-weight="700">残業した人</text>
 
-    <!-- Top header text (Vertical-feel centered) -->
-    <text x="170" y="54" text-anchor="middle" fill="#111827" font-family="serif" font-size="18" font-weight="700" letter-spacing="2">大変申し訳</text>
-    <text x="170" y="80" text-anchor="middle" fill="#111827" font-family="serif" font-size="18" font-weight="700" letter-spacing="2">ございません</text>
+    <text x="68" y="34" text-anchor="middle" fill="#111827" font-family="serif" font-size="10.5" font-weight="700">一番幸せ</text>
+    <text x="68" y="49" text-anchor="middle" fill="#111827" font-family="serif" font-size="10.5" font-weight="700">そうな人</text>
 
-    <!-- Bottom sender line -->
-    <text x="170" y="166" text-anchor="middle" fill="#4B5563" font-family="serif" font-size="12">＿＿＿＿＿＿＿＿＿＿</text>
-    <text x="170" y="186" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="9">（部署名・氏名記入欄）</text>
+    <text x="0" y="76" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">一番年下</text>
+    <text x="0" y="91" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8.5">（遠慮不要）</text>
 
-    <!-- Small fold label -->
-    <text x="29" y="226" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8.5">折込代</text>
-    <text x="311" y="226" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8.5">折込代</text>
+    <text x="-68" y="34" text-anchor="middle" fill="#111827" font-family="serif" font-size="10.5" font-weight="700">一番近い</text>
+    <text x="-68" y="49" text-anchor="middle" fill="#111827" font-family="serif" font-size="10.5" font-weight="700">席の人</text>
 
-    <text x="170" y="262" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（展開図・市販菓子箱巻付用）</text>
+    <text x="-68" y="-34" text-anchor="middle" fill="#111827" font-family="serif" font-size="10.5" font-weight="700">全員で</text>
+    <text x="-68" y="-19" text-anchor="middle" fill="#111827" font-family="serif" font-size="10.5" font-weight="700">分け合う</text>
+
+    <!-- Center hub -->
+    <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#111827" font-family="serif" font-size="9.5" font-weight="700">厳正</text>
+    <text x="0" y="10" text-anchor="middle" fill="#111827" font-family="serif" font-size="9.5" font-weight="700">裁定</text>
+
+    <!-- Dashed chopstick spinner overlay -->
+    <line x1="-102" y1="-58" x2="106" y2="60" stroke="#991B1B" stroke-width="2" stroke-dasharray="6 3"/>
+    <path d="M 106 60 L 95 59 L 100 50 Z" fill="#991B1B"/>
   </g>
 
-  <!-- Right: 3 Included Variants Legend -->
-  <g transform="translate(432, 82)">
-    <rect width="166" height="240" fill="#FFFFFF" stroke="#374151" stroke-width="1"/>
-    <rect width="166" height="28" fill="#111827"/>
-    <text x="83" y="19" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="11" font-weight="700">収録表書き（3種・10枚）</text>
+  <!-- Right: Usage Instruction Panel -->
+  <g transform="translate(388, 96)">
+    <rect width="206" height="228" fill="#FFFFFF" stroke="#374151" stroke-width="1"/>
+    <rect width="206" height="28" fill="#111827"/>
+    <text x="103" y="19" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="11" font-weight="700">厳正裁定 運用要領</text>
 
-    <g transform="translate(14, 46)">
-      <rect width="138" height="48" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
-      <text x="69" y="22" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">大変申し訳ございません</text>
-      <text x="69" y="39" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9">4枚入（標準謝罪用）</text>
-    </g>
+    <g font-family="sans-serif" font-size="10" fill="#111827">
+      <text x="14" y="52" font-weight="700">■ 適用事案</text>
+      <text x="14" y="70" fill="#374151">・大皿最後の唐揚げ（遠慮の塊）</text>
+      <text x="14" y="86" fill="#374151">・割り勘会計の端数（数百円）</text>
+      <text x="14" y="102" fill="#374151">・次回懇親会の幹事選定</text>
 
-    <g transform="translate(14, 108)">
-      <rect width="138" height="48" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
-      <text x="69" y="22" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">確認漏れのお詫び</text>
-      <text x="69" y="39" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9">3枚入（軽微ミス用）</text>
-    </g>
+      <line x1="14" y1="118" x2="192" y2="118" stroke="#D1D5DB" stroke-width="0.8"/>
 
-    <g transform="translate(14, 170)">
-      <rect width="138" height="48" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
-      <text x="69" y="22" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">ご査収ください</text>
-      <text x="69" y="39" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9">3枚入（汎用・差し入れ）</text>
+      <text x="14" y="138" font-weight="700">■ 操作手順</text>
+      <text x="14" y="156" fill="#374151">1. 中央「厳正裁定」部へ</text>
+      <text x="24" y="171" fill="#374151">割り箸を静かに載せる。</text>
+      <text x="14" y="190" fill="#374151">2. 箸を回転させ、先端が</text>
+      <text x="24" y="205" fill="#374151">停止した区画に従う。</text>
     </g>
   </g>
 
   <line x1="30" y1="370" x2="610" y2="370" stroke="#D1D5DB" stroke-width="0.8"/>
-  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">寸法：A4横（297×210mm）／ 奉書紙風マット紙70kg ／ 裏面カット・折り位置ガイド付</text>
+  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">寸法：φ90mm × 厚1.0mm ／ 高吸水パルプ原紙 ／ 20枚入（各卓配布対応）</text>
 </svg>

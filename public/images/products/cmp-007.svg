@@ -1,76 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
   <defs>
-    <pattern id="hatch7b" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="5" stroke="#9CA3AF" stroke-width="0.8"/>
+    <!-- Real coarse grayscale pixel-mosaic pattern -->
+    <pattern id="mosaicPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="20" height="20" fill="#D1D5DB"/>
+      <rect x="20" y="0" width="20" height="20" fill="#9CA3AF"/>
+      <rect x="40" y="0" width="20" height="20" fill="#E5E7EB"/>
+      <rect x="0" y="20" width="20" height="20" fill="#6B7280"/>
+      <rect x="20" y="20" width="20" height="20" fill="#E5E7EB"/>
+      <rect x="40" y="20" width="20" height="20" fill="#9CA3AF"/>
+      <rect x="0" y="40" width="20" height="20" fill="#F3F4F6"/>
+      <rect x="20" y="40" width="20" height="20" fill="#4B5563"/>
+      <rect x="40" y="40" width="20" height="20" fill="#D1D5DB"/>
     </pattern>
   </defs>
   <rect width="640" height="420" fill="#FFFFFF"/>
   <rect x="16" y="16" width="608" height="388" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
 
-  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第7図】Webカメラカバー 開閉状態図および極薄断面図（3個組）</text>
+  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第7図】「リアル・モザイク処理済」顔隠しカード 展開図および使用例（2枚組）</text>
   <text x="610" y="38" text-anchor="end" fill="#4B5563" font-family="monospace" font-size="10">図番 CMP-2026-007</text>
 
-  <!-- State 1: CLOSED (遮断済) -->
-  <g transform="translate(68, 92)">
-    <text x="115" y="-12" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">（A）遮断時（スライド閉）</text>
-    <rect width="230" height="104" rx="48" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
-    <rect x="8" y="8" width="214" height="88" rx="40" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
+  <!-- Left: Full Unfolded Mosaic Card (A5 proportion) -->
+  <g transform="translate(88, 80)">
+    <!-- Width dimension: 148mm -->
+    <line x1="0" y1="-16" x2="180" y2="-16" stroke="#6B7280" stroke-width="0.8"/>
+    <path d="M 0 -16 L 8 -19 L 8 -13 Z M 180 -16 L 172 -19 L 172 -13 Z" fill="#6B7280"/>
+    <rect x="50" y="-25" width="80" height="16" fill="#FFFFFF"/>
+    <text x="90" y="-13" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9.5">幅 148 mm</text>
 
-    <!-- Closed Shutter covering left camera hole -->
-    <rect x="14" y="14" width="116" height="76" rx="34" fill="#111827"/>
-    <text x="72" y="59" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="19" font-weight="700" letter-spacing="2">遮断済</text>
+    <!-- Mosaic Card Surface -->
+    <rect width="180" height="240" fill="url(#mosaicPattern)" stroke="#111827" stroke-width="1.8"/>
+    <!-- Center fold score line -->
+    <line x1="0" y1="120" x2="180" y2="120" stroke="#111827" stroke-width="1" stroke-dasharray="5 4"/>
 
-    <!-- Vermilion status dot on shutter -->
-    <circle cx="152" cy="52" r="9" fill="#991B1B"/>
-    <text x="188" y="56" text-anchor="middle" fill="#991B1B" font-family="sans-serif" font-size="11" font-weight="700">閉</text>
+    <!-- Center crisp official label box -->
+    <rect x="18" y="88" width="144" height="64" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+    <rect x="22" y="92" width="136" height="56" fill="none" stroke="#374151" stroke-width="0.7"/>
+    <text x="90" y="114" text-anchor="middle" fill="#111827" font-family="serif" font-size="13.5" font-weight="700">【肖像権保護済】</text>
+    <text x="90" y="132" text-anchor="middle" fill="#991B1B" font-family="sans-serif" font-size="9" font-weight="700">※無加工のままSNS掲載可</text>
+    <text x="90" y="144" text-anchor="middle" fill="#6B7280" font-family="serif" font-size="7.5">コンプライアンス委員会販売部</text>
 
-    <!-- Slide arrow -->
-    <path d="M 150 80 L 122 80" stroke="#374151" stroke-width="1.2"/>
-    <path d="M 122 80 L 129 76 L 129 84 Z" fill="#374151"/>
+    <!-- Height dimension left -->
+    <line x1="-18" y1="0" x2="-18" y2="240" stroke="#6B7280" stroke-width="0.8"/>
+    <text x="-22" y="124" text-anchor="end" fill="#374151" font-family="sans-serif" font-size="9.5">A5 210</text>
+
+    <text x="90" y="262" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（展開正面図・20mm角モザイク）</text>
   </g>
 
-  <!-- State 2: OPEN (撮影可) -->
-  <g transform="translate(342, 92)">
-    <text x="115" y="-12" text-anchor="middle" fill="#111827" font-family="serif" font-size="11.5" font-weight="700">（B）開放時（スライド開）</text>
-    <rect width="230" height="104" rx="48" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
-    <rect x="8" y="8" width="214" height="88" rx="40" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
+  <!-- Right: Group Photo Usage Schematic -->
+  <g transform="translate(336, 80)">
+    <rect width="248" height="240" fill="#FFFFFF" stroke="#374151" stroke-width="1"/>
+    <rect width="248" height="26" fill="#111827"/>
+    <text x="124" y="17" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="10.5" font-weight="700">集合撮影時の使用イメージ</text>
 
-    <!-- Exposed camera lens opening on left -->
-    <circle cx="62" cy="52" r="28" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
-    <circle cx="62" cy="52" r="14" fill="url(#hatch7b)" stroke="#374151" stroke-width="1"/>
-    <circle cx="62" cy="52" r="4" fill="#111827"/>
+    <!-- Person 1 (left - face shown) -->
+    <circle cx="56" cy="108" r="22" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+    <path d="M 24 216 L 28 156 Q 56 138 84 156 L 88 216" fill="none" stroke="#9CA3AF" stroke-width="1.2"/>
 
-    <!-- Shutter slid to the right -->
-    <rect x="104" y="14" width="112" height="76" rx="34" fill="url(#hatch7b)" stroke="#111827" stroke-width="1.4"/>
-    <line x1="154" y1="34" x2="154" y2="70" stroke="#111827" stroke-width="1.2"/>
-    <line x1="164" y1="34" x2="164" y2="70" stroke="#111827" stroke-width="1.2"/>
-  </g>
+    <!-- Person 3 (right - face shown) -->
+    <circle cx="192" cy="108" r="22" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+    <path d="M 160 216 L 164 156 Q 192 138 220 156 L 224 216" fill="none" stroke="#9CA3AF" stroke-width="1.2"/>
 
-  <!-- Bottom Left: Ultra-thin Cross Section (0.7mm) -->
-  <g transform="translate(68, 250)">
-    <text x="0" y="-8" fill="#111827" font-family="serif" font-size="11" font-weight="700">極薄側面断面図（拡大）</text>
-    <!-- Laptop bezel surface -->
-    <rect x="0" y="54" width="230" height="18" fill="url(#hatch7b)" stroke="#6B7280" stroke-width="1"/>
-    <text x="115" y="67" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9">ノートPCディスプレイ枠面</text>
-    <!-- 0.7mm Cover profile -->
-    <rect x="34" y="42" width="162" height="12" rx="2" fill="#111827"/>
-    <!-- Thickness callout -->
-    <line x1="204" y1="42" x2="226" y2="42" stroke="#6B7280" stroke-width="0.8"/>
-    <line x1="204" y1="54" x2="226" y2="54" stroke="#6B7280" stroke-width="0.8"/>
-    <text x="206" y="34" fill="#991B1B" font-family="sans-serif" font-size="10.5" font-weight="700">厚 0.7 mm</text>
-  </g>
+    <!-- Person 2 (center - holding Mosaic Card cleanly in front of face!) -->
+    <path d="M 86 216 L 92 152 Q 124 136 156 152 L 162 216" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+    <rect x="94" y="68" width="60" height="78" fill="url(#mosaicPattern)" stroke="#111827" stroke-width="1.6"/>
+    <rect x="100" y="96" width="48" height="22" fill="#FFFFFF" stroke="#111827" stroke-width="0.9"/>
+    <text x="124" y="110" text-anchor="middle" fill="#111827" font-family="serif" font-size="7.5" font-weight="700">肖像権保護</text>
 
-  <!-- Bottom Right: Actual Scale Reference -->
-  <g transform="translate(342, 250)">
-    <text x="0" y="-8" fill="#111827" font-family="serif" font-size="11" font-weight="700">装着参考位置（実寸：幅18×高9mm）</text>
-    <rect x="0" y="6" width="230" height="72" rx="4" fill="#FFFFFF" stroke="#374151" stroke-width="1.2"/>
-    <rect x="10" y="22" width="210" height="56" fill="none" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <!-- Tiny cover on top bezel -->
-    <rect x="98" y="9" width="34" height="10" rx="4" fill="#111827"/>
-    <circle cx="110" cy="14" r="2.2" fill="#991B1B"/>
-    <text x="115" y="54" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="9.5">ディスプレイ上枠へ直接貼付（3個入）</text>
+    <text x="124" y="232" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9">撮影後スタンプ加工不要 ・ 中央二つ折り携帯式</text>
   </g>
 
   <line x1="30" y1="370" x2="610" y2="370" stroke="#D1D5DB" stroke-width="0.8"/>
-  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">寸法：幅18×高9×厚0.7mm（開口径5mm）／ ABS樹脂・再剥離粘着 ／ 3個組</text>
+  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">展開：A5判（148×210mm）／ 折畳：148×105mm ／ フラッシュ反射軽減マット厚紙（2枚組）</text>
 </svg>

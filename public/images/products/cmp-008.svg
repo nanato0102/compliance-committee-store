@@ -1,70 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
   <defs>
-    <pattern id="hatch8b" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="6" stroke="#9CA3AF" stroke-width="0.8"/>
+    <pattern id="hatch8c" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#9CA3AF" stroke-width="0.8"/>
     </pattern>
   </defs>
   <rect width="640" height="420" fill="#FFFFFF"/>
   <rect x="16" y="16" width="608" height="388" fill="none" stroke="#9CA3AF" stroke-width="0.9"/>
 
-  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第8図】折りたたみエコバッグ 正面展開図および収納形態図</text>
+  <text x="30" y="38" fill="#111827" font-family="serif" font-size="12" font-weight="700">【第8図】「次回コーヒー1杯進呈」公式恩返し引換券（ミシン目付20枚綴り）</text>
   <text x="610" y="38" text-anchor="end" fill="#4B5563" font-family="monospace" font-size="10">図番 CMP-2026-008</text>
 
-  <!-- Left: Full Tote Bag Elevation -->
-  <g transform="translate(88, 68)">
-    <!-- Width dimension: 380mm -->
-    <line x1="0" y1="268" x2="244" y2="268" stroke="#6B7280" stroke-width="0.8"/>
-    <path d="M 0 268 L 8 265 L 8 271 Z M 244 268 L 236 265 L 236 271 Z" fill="#6B7280"/>
-    <rect x="80" y="259" width="84" height="16" fill="#FFFFFF"/>
-    <text x="122" y="271" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10">幅 380 mm</text>
+  <!-- Main Perforated Ticket Booklet Elevation -->
+  <g transform="translate(64, 108)">
+    <!-- Total width dimension: 140mm -->
+    <line x1="0" y1="-22" x2="512" y2="-22" stroke="#6B7280" stroke-width="0.8"/>
+    <line x1="0" y1="-28" x2="0" y2="-4" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <line x1="512" y1="-28" x2="512" y2="-4" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
+    <path d="M 0 -22 L 8 -25 L 8 -19 Z M 512 -22 L 504 -25 L 504 -19 Z" fill="#6B7280"/>
+    <rect x="208" y="-31" width="96" height="16" fill="#FFFFFF"/>
+    <text x="256" y="-19" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="10">全長 140 mm</text>
 
-    <!-- Height dimension left: 420mm -->
-    <line x1="-20" y1="68" x2="-20" y2="252" stroke="#6B7280" stroke-width="0.8"/>
-    <line x1="-26" y1="68" x2="-4" y2="68" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-    <line x1="-26" y1="252" x2="-4" y2="252" stroke="#6B7280" stroke-width="0.7" stroke-dasharray="2 2"/>
-    <text x="-24" y="164" text-anchor="end" fill="#374151" font-family="sans-serif" font-size="9.5">高 420</text>
+    <!-- Booklet stack edge hint -->
+    <path d="M 512 6 L 520 12 L 520 218 L 8 218 L 2 212" fill="url(#hatch8c)" stroke="#6B7280" stroke-width="1"/>
 
-    <!-- Handles -->
-    <path d="M 48 68 L 48 28 Q 48 6 70 6 L 86 6 L 86 68" fill="none" stroke="#111827" stroke-width="1.6"/>
-    <path d="M 158 68 L 158 6 L 174 6 Q 196 6 196 28 L 196 68" fill="none" stroke="#111827" stroke-width="1.6"/>
-    <path d="M 86 6 Q 122 14 158 6" fill="none" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <!-- Main Ticket Sheet -->
+    <rect width="512" height="212" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
 
-    <!-- Bag Body -->
-    <rect x="0" y="68" width="244" height="184" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
-    <!-- Gusset bottom fold dashed line -->
-    <line x1="0" y1="230" x2="244" y2="230" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="5 3"/>
-    <!-- Internal storage pocket dashed outline -->
-    <rect x="164" y="78" width="66" height="62" fill="none" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="197" y="112" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8">内収納袋</text>
+    <!-- Left binding spine -->
+    <rect x="0" y="0" width="18" height="212" fill="#111827"/>
 
-    <!-- Subtle Official Print on Bag Front -->
-    <rect x="20" y="148" width="204" height="62" fill="none" stroke="#374151" stroke-width="0.9"/>
-    <text x="122" y="172" text-anchor="middle" fill="#111827" font-family="serif" font-size="13.5" font-weight="700">社外秘は入っていません</text>
-    <text x="122" y="191" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="8.2">※本袋内に機密書類・貸与PCは格納されておりません</text>
-    <text x="122" y="203" text-anchor="middle" fill="#6B7280" font-family="serif" font-size="7.5">コンプライアンス委員会販売部</text>
+    <!-- Left Stub (控) -->
+    <rect x="26" y="14" width="110" height="184" fill="none" stroke="#374151" stroke-width="0.9"/>
+    <text x="81" y="34" text-anchor="middle" fill="#111827" font-family="serif" font-size="12" font-weight="700">進呈控</text>
+    <line x1="34" y1="42" x2="128" y2="42" stroke="#374151" stroke-width="0.8"/>
+    <text x="34" y="64" fill="#374151" font-family="sans-serif" font-size="9">進呈日：</text>
+    <text x="34" y="80" fill="#6B7280" font-family="sans-serif" font-size="9">R8 / ＿＿ / ＿＿</text>
+    <text x="34" y="106" fill="#374151" font-family="sans-serif" font-size="9">進呈先氏名：</text>
+    <text x="34" y="124" fill="#6B7280" font-family="sans-serif" font-size="9">＿＿＿＿＿＿ 様</text>
+    <text x="34" y="152" fill="#374151" font-family="sans-serif" font-size="9">事由（ランチ等）：</text>
+    <text x="34" y="170" fill="#6B7280" font-family="sans-serif" font-size="9">＿＿＿＿＿＿＿＿</text>
+    <text x="81" y="191" text-anchor="middle" fill="#6B7280" font-family="monospace" font-size="8">No.001</text>
 
-    <text x="122" y="288" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（展開正面図・耐荷重 約10kg）</text>
-  </g>
+    <!-- Perforation Line -->
+    <line x1="148" y1="0" x2="148" y2="212" stroke="#111827" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="148" y="232" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9.5">切り取りミシン目</text>
 
-  <!-- Right: Folded Compact Pocket State -->
-  <g transform="translate(410, 128)">
-    <!-- Width dimension -->
-    <line x1="0" y1="-16" x2="146" y2="-16" stroke="#6B7280" stroke-width="0.8"/>
-    <path d="M 0 -16 L 8 -19 L 8 -13 Z M 146 -16 L 138 -19 L 138 -13 Z" fill="#6B7280"/>
-    <rect x="38" y="-25" width="70" height="16" fill="#FFFFFF"/>
-    <text x="73" y="-13" text-anchor="middle" fill="#374151" font-family="sans-serif" font-size="9.5">120 mm</text>
+    <!-- Right Tear-off Official Voucher -->
+    <rect x="162" y="14" width="336" height="184" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>
+    <rect x="168" y="20" width="324" height="172" fill="none" stroke="#374151" stroke-width="0.7"/>
 
-    <rect width="146" height="154" rx="6" fill="url(#hatch8b)" stroke="#111827" stroke-width="1.6"/>
-    <rect x="12" y="12" width="122" height="130" rx="3" fill="#FFFFFF" stroke="#374151" stroke-width="0.9"/>
-    <line x1="12" y1="38" x2="134" y2="38" stroke="#111827" stroke-width="1"/>
-    <circle cx="73" cy="25" r="4" fill="none" stroke="#111827" stroke-width="1.2"/>
-    <text x="73" y="78" text-anchor="middle" fill="#111827" font-family="serif" font-size="12" font-weight="700">一体型収納時</text>
-    <text x="73" y="98" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="9.5">120 × 130 mm</text>
-    <text x="73" y="116" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="8.5">通勤鞄常備サイズ</text>
+    <text x="180" y="42" fill="#4B5563" font-family="serif" font-size="9.5">コンプライアンス委員会販売部 認定返礼証票</text>
+    <text x="480" y="42" text-anchor="end" fill="#4B5563" font-family="monospace" font-size="9.5">No.001</text>
+    <line x1="180" y1="50" x2="480" y2="50" stroke="#111827" stroke-width="1"/>
 
-    <text x="73" y="178" text-anchor="middle" fill="#374151" font-family="serif" font-size="11">（折りたたみ収納図）</text>
+    <text x="330" y="84" text-anchor="middle" fill="#111827" font-family="serif" font-size="22" font-weight="700" letter-spacing="2">次回コーヒー1杯進呈券</text>
+    <text x="330" y="106" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="10">本日はご馳走様でした。本券ご提示にて次回コーヒー1杯を謹呈いたします。</text>
+
+    <!-- Validity & Issuer Row -->
+    <rect x="180" y="122" width="224" height="54" fill="none" stroke="#374151" stroke-width="0.8"/>
+    <line x1="180" y1="149" x2="404" y2="149" stroke="#374151" stroke-width="0.7"/>
+    <text x="188" y="140" fill="#111827" font-family="sans-serif" font-size="10" font-weight="700">有効期限：進呈者の退職日まで</text>
+    <text x="188" y="167" fill="#374151" font-family="sans-serif" font-size="9.5">進呈者署名：＿＿＿＿＿＿＿＿＿＿</text>
+
+    <!-- Vermilion seal box -->
+    <rect x="416" y="122" width="64" height="54" fill="none" stroke="#991B1B" stroke-width="1"/>
+    <circle cx="448" cy="149" r="20" fill="none" stroke="#991B1B" stroke-width="1.3"/>
+    <text x="448" y="147" text-anchor="middle" fill="#991B1B" font-family="serif" font-size="8.5" font-weight="700">恩返し</text>
+    <text x="448" y="158" text-anchor="middle" fill="#991B1B" font-family="serif" font-size="8.5" font-weight="700">約束印</text>
   </g>
 
   <line x1="30" y1="370" x2="610" y2="370" stroke="#D1D5DB" stroke-width="0.8"/>
-  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">展開：380×420×マチ120mm ／ 耐荷重約10kg ／ 撥水リップストップポリエステル</text>
+  <text x="30" y="390" fill="#374151" font-family="sans-serif" font-size="10.5">寸法：140×60mm（控え40mm＋引換券100mm）／ 証票風上質紙135kg ／ 20枚綴り</text>
 </svg>
